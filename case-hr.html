@@ -13,135 +13,354 @@ body{margin:0;background:#F8FAFC;color:#0F172A;font-family:'Inter',system-ui,san
 a{color:#0F766E;text-decoration:none}a:hover{color:#115E59;text-decoration:underline;text-underline-offset:3px}
 h1,h2,h3,p{margin:0}
 button{font-family:inherit;cursor:pointer}
-.pick{font-size:14px;font-weight:500;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #CBD5E1;background:#FFFFFF;color:#334155}
-.pick.is-on{font-weight:600;border-color:#0F766E;background:#0F766E;color:#FFFFFF}
-.step{min-height:64px;text-align:left;padding:12px 14px;border-radius:10px;border:1px solid #E2E8F0;background:#FFFFFF;color:#334155;display:flex;flex-direction:column;gap:2px}
-.step .k{font-size:11px;font-weight:700;color:#64748B}.step .t{font-size:14px;font-weight:600}
+button:focus-visible,video:focus-visible{outline:2px solid #0F766E;outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:48px 32px 96px;box-sizing:border-box;display:flex;flex-direction:column;gap:80px}
+.sec{display:flex;flex-direction:column;gap:28px}
+.sec-head{display:flex;flex-direction:column;gap:8px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#0F766E}
+h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
+.lede{font-size:15px;color:#475569;line-height:1.65}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tag{font-size:12px;font-weight:500;color:#475569;background:#F1F5F9;border-radius:999px;padding:4px 12px}
+.tag.on{font-weight:600;color:#FFFFFF;background:#0F766E}
+.num{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;padding:22px}
+.num .v{font-size:40px;font-weight:700;color:#0F766E;letter-spacing:-.02em;line-height:1.2}
+.num .l{font-size:14px;color:#475569}
+
+/* walkthrough */
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.step{min-height:64px;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid #E2E8F0;background:#FFFFFF;color:#334155;display:flex;flex-direction:column;gap:3px}
+.step .k{font-size:11px;font-weight:700;color:#64748B;font-variant-numeric:tabular-nums}.step .t{font-size:13px;font-weight:600;line-height:1.3}
+.step:hover{border-color:#0F766E}
 .step.is-on{border-color:#0F766E;background:#0F766E;color:#FFFFFF}.step.is-on .k{color:#CCFBF1}
-@media (max-width:760px){.g5,.g4,.g3{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.player{background:#0F172A;border-radius:18px;padding:10px;box-shadow:0 20px 40px -24px rgba(15,23,42,.45)}
+.player video{display:block;width:100%;height:auto;aspect-ratio:1280/800;border-radius:10px;background:#0F172A}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.speed{display:flex;align-items:center;gap:6px;font-size:13px;color:#64748B}
+.speed button{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #CBD5E1;background:#FFFFFF;color:#334155;font-size:13px;font-weight:500}
+.speed button[aria-pressed="true"]{border-color:#0F766E;background:#0F766E;color:#FFFFFF;font-weight:600}
+.next{min-height:40px;padding:0 18px;border-radius:999px;border:1px solid #CBD5E1;background:#FFFFFF;color:#334155;font-size:14px;font-weight:600}
+.next.ready{border-color:#0F766E;background:#0F766E;color:#FFFFFF}
+.next[hidden]{display:none}
+.info{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;padding:28px;display:flex;flex-wrap:wrap;gap:20px 40px}
+.info .l{flex:1 1 280px;display:flex;flex-direction:column;gap:12px}
+.info .r{flex:1.3 1 340px}
+.info .k{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#64748B}
+.info h3{font-size:22px;line-height:1.3;font-weight:700}
+.gain{font-size:15px;line-height:1.6;color:#134E4A;background:#F0FDFA;border-left:3px solid #0F766E;border-radius:0 10px 10px 0;padding:12px 16px}
+.note{font-size:13px;line-height:1.6;color:#78350F;background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:10px 14px}
+.info ul{margin:0;padding-left:18px;font-size:15px;color:#334155;line-height:1.65}
+.info li+li{margin-top:8px}
+.caption{font-size:13px;color:#64748B;line-height:1.6}
+
+/* deadlines */
+.split{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:flex-start}
+.split .txt{flex:1 1 300px;display:flex;flex-direction:column;gap:18px}
+.split .mail{flex:1.2 1 420px;min-width:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:12px;font-weight:600;border-radius:999px;padding:4px 12px}
+.dl{margin:0;display:flex;flex-direction:column;border-top:1px solid #E2E8F0}
+.dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid #E2E8F0;font-size:14px}
+.dl dt{color:#334155}.dl dd{margin:0;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mailcard{background:#FFFFFF;border:1px solid #CBD5E1;border-radius:16px;overflow:hidden}
+.mailcard .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;background:#F1F5F9;border-bottom:1px solid #CBD5E1;font-size:13px}
+.mailcard .bar b{font-weight:600;color:#475569}.mailcard .bar span{color:#64748B;font-size:12px}
+.mailbody{padding:18px;background:#F1F5F9}
+
+/* architecture */
+.arch{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:18px;padding:28px;display:flex;flex-direction:column}
+.arch-row{display:flex;gap:12px;align-items:stretch;flex-wrap:wrap}
+.node{flex:1 1 160px;border:1px solid #E2E8F0;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:3px;background:#FFFFFF;position:relative}
+.node b{font-size:14px;font-weight:600}.node span{font-size:12px;color:#64748B;line-height:1.5}
+.node.soft{background:#F1F5F9;border-color:transparent}
+.node.app{border-color:#99F6E4;background:#F0FDFA}
+.zone{flex:1 1 300px;border:1.5px dashed #CBD5E1;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;position:relative}
+.zone>.zl{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#64748B}
+.zone.out{flex:0 1 250px;border-color:#F59E0B}
+.zone.out>.zl{color:#B45309}
+.zone .arch-row{gap:10px;flex:1}
+.zone.out>.node{flex:1 1 auto}
+.gate{background:#0F172A;color:#FFFFFF;border-radius:12px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:relative}
+.gate b{font-size:14px;font-weight:600}.gate span{font-size:12px;color:#CBD5E1}
+.link{display:flex;align-items:center;gap:10px;padding:6px 0 6px 22px;font-size:12px;color:#64748B;min-height:28px}
+.link::before{content:"";width:2px;align-self:stretch;background:#CBD5E1;border-radius:2px}
+.badge{position:absolute;top:-10px;right:-10px;width:24px;height:24px;border-radius:50%;background:#0F766E;color:#FFFFFF;font-size:12px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px #FFFFFF}
+.node .badge,.gate .badge{color:#FFFFFF;font-size:12px;line-height:1}
+.num-card{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.num-card .n{width:26px;height:26px;border-radius:50%;background:#0F766E;color:#FFFFFF;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.num-card .t{font-size:16px;font-weight:600}.num-card .d{font-size:14px;color:#475569;line-height:1.65}
+.num-card .c{font-size:13px;color:#64748B;line-height:1.6;border-top:1px solid #E2E8F0;padding-top:10px}
+
+@media (max-width:860px){
+  .steps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+  .step{flex:0 0 132px;scroll-snap-align:start}
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .zone.out{flex:1 1 300px}
+}
+@media (max-width:760px){
+  .wrap{padding:36px 20px 72px;gap:64px}
+  h1{font-size:36px!important}
+  .g2{grid-template-columns:1fr}
+  .info{padding:22px}
+  .arch{padding:20px 16px}
+  .arch-row>.node{flex:1 1 100%!important}
+  .num .v{font-size:34px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header style="position: sticky; top: 0; z-index: 50; background: rgba(248,250,252,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid #E2E8F0">
-<div style="max-width: 1040px; margin: 0 auto; padding: 0 32px; height: 64px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between">
-<a href="index.html" style="font-size: 16px; font-weight: 700; color: #0F172A">Cynthia Pan</a>
-<a href="index.html#work" style="font-size: 14px; font-weight: 600">All work</a>
+<header style="position:sticky;top:0;z-index:50;background:rgba(248,250,252,0.92);backdrop-filter:blur(12px);border-bottom:1px solid #E2E8F0">
+<div style="max-width:1040px;margin:0 auto;padding:0 32px;height:64px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between">
+<a href="index.html" style="font-size:16px;font-weight:700;color:#0F172A">Cynthia Pan</a>
+<a href="index.html#work" style="font-size:14px;font-weight:600">All work</a>
 </div>
 </header>
-<div style="font-family: 'Inter', system-ui, sans-serif; color: #0F172A; background: #F8FAFC; width: 100%">
-<div style="max-width: 1040px; margin: 0 auto; padding: 48px 32px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: 72px">
 
-<div style="display: flex; flex-direction: column; gap: 20px">
-<a href="index.html#work" style="font-size: 14px; font-weight: 600">← All work</a>
-<div style="display: flex; gap: 8px; flex-wrap: wrap">
-<span style="font-size: 12px; font-weight: 600; color: #115E59; background: #CCFBF1; border-radius: 999px; padding: 4px 12px">LLM integration</span>
-<span style="font-size: 12px; font-weight: 500; color: #475569; background: #F1F5F9; border-radius: 999px; padding: 4px 12px">LITEON · with the HR department · 2026</span>
-</div>
-<h1 style="font-size: 48px; line-height: 1.08; font-weight: 700; letter-spacing: -0.03em">Workplace Bullying Complaint Management System</h1>
-<p style="font-size: 19px; line-height: 1.6; color: #334155">HR handled each complaint by following the regulations by hand: tracking deadlines, filling in legal documents and writing notices. I worked with HR to turn that process into a system.</p>
-<div style="display: flex; gap: 12px; align-items: flex-start; background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 12px; padding: 14px 18px">
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#92400E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 20px; margin-top: 1px"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg>
-<p style="font-size: 14px; line-height: 1.6; color: #78350F">Illustrative recreation. The real system and its data are internal, so everything below is redrawn with invented placeholder content.</p>
-</div>
-</div>
+<main class="wrap">
 
-<div class="g4" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
-<div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px; padding: 22px"><p style="font-size: 40px; font-weight: 700; color: #0F766E; letter-spacing: -0.02em">5</p><p style="font-size: 14px; color: #475569">closure paths</p></div>
-<div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px; padding: 22px"><p style="font-size: 40px; font-weight: 700; color: #0F766E; letter-spacing: -0.02em">13</p><p style="font-size: 14px; color: #475569">auto-filled legal documents</p></div>
-<div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px; padding: 22px"><p style="font-size: 40px; font-weight: 700; color: #0F766E; letter-spacing: -0.02em">15</p><p style="font-size: 14px; color: #475569">deadlines tracked, daily reminders</p></div>
-<div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px; padding: 22px"><p style="font-size: 40px; font-weight: 700; color: #0F766E; letter-spacing: -0.02em">14</p><p style="font-size: 14px; color: #475569">notice types</p></div>
+<div style="display:flex;flex-direction:column;gap:20px">
+<a href="index.html#work" style="font-size:14px;font-weight:600">← All work</a>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<span class="tag on">LLM integration</span>
+<span class="tag">LITEON · with the HR department · 2026</span>
+</div>
+<h1 style="font-size:48px;line-height:1.08;font-weight:700;letter-spacing:-0.03em">Workplace Bullying Complaint Management System</h1>
+<p style="font-size:19px;line-height:1.6;color:#334155">HR handled each complaint by following the regulations by hand: tracking deadlines, filling in legal documents and writing notices. I worked with HR to turn that process into a system.</p>
+<div style="display:flex;gap:12px;align-items:flex-start;background:#F0FDFA;border:1px solid #99F6E4;border-radius:12px;padding:14px 18px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#115E59" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 20px;margin-top:1px"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg>
+<p style="font-size:14px;line-height:1.6;color:#134E4A">Screen recordings from the system's test environment, using an invented case. The company name is replaced and identifying details are blurred. The interface is in Traditional Chinese.</p>
+</div>
 </div>
 
-<section style="display: flex; flex-direction: column; gap: 24px">
-<div style="display: flex; flex-direction: column; gap: 8px">
-<p style="font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #0F766E">Walk through a case</p>
-<h2 style="font-size: 30px; font-weight: 700; letter-spacing: -0.02em">Follow one invented case from start to close</h2>
+<div class="g4">
+<div class="num"><p class="v">5</p><p class="l">closure paths</p></div>
+<div class="num"><p class="v">13</p><p class="l">legal documents, auto-filled</p></div>
+<div class="num"><p class="v">15</p><p class="l">deadlines tracked daily</p></div>
+<div class="num"><p class="v">14</p><p class="l">notice types sent automatically</p></div>
 </div>
-<div class="g5" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
-<button class="step is-on" data-i="0" aria-pressed="true"><span class="k">STEP 1</span><span class="t">Complaint received</span></button>
-<button class="step" data-i="1" aria-pressed="false"><span class="k">STEP 2</span><span class="t">Initial review</span></button>
-<button class="step" data-i="2" aria-pressed="false"><span class="k">STEP 3</span><span class="t">Investigation</span></button>
-<button class="step" data-i="3" aria-pressed="false"><span class="k">STEP 4</span><span class="t">Decision</span></button>
-<button class="step" data-i="4" aria-pressed="false"><span class="k">STEP 5</span><span class="t">Closure</span></button>
+
+<!-- Walkthrough -->
+<section class="sec" id="demo" aria-labelledby="demo-h">
+<div class="sec-head">
+<p class="eyebrow">Walkthrough</p>
+<h2 id="demo-h">One case, from complaint to closure</h2>
+<p class="lede">Six short recordings, about six and a half minutes in all. The complainant files and tracks the case; HR accepts, investigates and records the decision; the LLM drafts the decision letter for HR to check.</p>
 </div>
-<div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 28px; display: flex; flex-wrap: wrap; gap: 24px 40px">
-<div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 10px">
-<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #64748B">Case A-0000 · step <span id="cur-n"></span> of 5</span>
-<h3 style="font-size: 22px; font-weight: 700"><span id="cur-title"></span></h3>
-<p style="font-size: 15px; line-height: 1.65; color: #334155"><span id="cur-desc"></span></p>
+<div class="steps" id="steps" role="group" aria-label="Choose a chapter"></div>
+<div class="player">
+<video id="video" controls muted playsinline preload="metadata" poster="assets/hr/ch1-poster.jpg" aria-label="Screen recording of the complaint system">
+<source src="assets/hr/ch1.mp4" type="video/mp4">
+</video>
 </div>
-<div style="flex: 1 1 340px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
-<div style="background: #F8FAFC; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 700; color: #0F766E">Documents</span><span style="font-size: 13px; color: #475569; line-height: 1.5"><span id="cur-docs"></span></span></div>
-<div style="background: #F8FAFC; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 700; color: #0F766E">Deadlines</span><span style="font-size: 13px; color: #475569; line-height: 1.5"><span id="cur-due"></span></span></div>
-<div style="background: #F8FAFC; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 700; color: #0F766E">Notices</span><span style="font-size: 13px; color: #475569; line-height: 1.5"><span id="cur-notice"></span></span></div>
+<div class="controls">
+<div class="speed" role="group" aria-label="Playback speed"><span>Speed</span>
+<button type="button" data-rate="1" aria-pressed="true">1×</button>
+<button type="button" data-rate="1.5" aria-pressed="false">1.5×</button>
+<button type="button" data-rate="2" aria-pressed="false">2×</button>
 </div>
+<button type="button" class="next" id="next"></button>
 </div>
+<article class="info" id="info" aria-live="polite"></article>
+<p class="caption">Emails in the recordings went to a test inbox. The model takes about 20 seconds to draft, which is sped up in chapter 5.</p>
 </section>
 
-<section style="display: flex; flex-direction: column; gap: 24px">
-<div style="display: flex; flex-direction: column; gap: 8px">
-<p style="font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #0F766E">Where the LLM fits</p>
-<h2 style="font-size: 30px; font-weight: 700; letter-spacing: -0.02em">The model drafts, code checks, HR decides</h2>
+<!-- Deadlines -->
+<section class="sec" aria-labelledby="due-h">
+<div class="sec-head">
+<p class="eyebrow">Deadlines</p>
+<h2 id="due-h">Every deadline counted, checked every day</h2>
 </div>
-<div style="display: flex; align-items: stretch; gap: 10px; flex-wrap: wrap">
-<div style="flex: 1 1 170px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 15px; font-weight: 600">Scanned case documents</span><span style="font-size: 13px; color: #64748B">Signed, scanned papers</span></div>
-<span style="align-self: center; color: #94A3B8; font-size: 20px">→</span>
-<div style="flex: 1 1 170px; background: #CCFBF1; border: 1px solid #5EEAD4; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 15px; font-weight: 600; color: #115E59">Multimodal LLM</span><span style="font-size: 13px; color: #115E59">Reads them, drafts the outcome notice</span></div>
-<span style="align-self: center; color: #94A3B8; font-size: 20px">→</span>
-<div style="flex: 1 1 170px; background: #0F172A; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 15px; font-weight: 600; color: #FFFFFF">Validation in code</span><span style="font-size: 13px; color: #CBD5E1">Matches the recorded decision · output format</span></div>
-<span style="align-self: center; color: #94A3B8; font-size: 20px">→</span>
-<div style="flex: 1 1 170px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 15px; font-weight: 600">HR reviews</span><span style="font-size: 13px; color: #64748B">Edits and approves, instead of writing from scratch</span></div>
+<div class="split">
+<div class="txt">
+<p class="lede">The system works out each stage's due date from the law. Every day it checks all open cases, and when a stage needs attention it emails the assigned investigator, or the intake contact if no one is assigned yet.</p>
+<div class="chips" aria-label="Deadline flags">
+<span class="chip" style="background:#ECFDF5;color:#047857">On track</span>
+<span class="chip" style="background:#FEF9C3;color:#854D0E">Attention</span>
+<span class="chip" style="background:#FFEDD5;color:#C2410C">Urgent</span>
+<span class="chip" style="background:#FEE2E2;color:#B91C1C">Overdue</span>
 </div>
-
-<div style="background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 16px; overflow: hidden">
-<div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; background: #F1F5F9; border-bottom: 1px solid #CBD5E1">
-<span style="font-size: 13px; font-weight: 600; color: #475569">Concept wireframe · HR review screen</span>
-<span style="font-size: 12px; color: #64748B">placeholder data</span>
+<dl class="dl" aria-label="Examples of tracked deadlines">
+<div><dt>Decide whether to accept the complaint</dt><dd>10 working days</dd></div>
+<div><dt>File with the government reporting system</dt><dd>7 working days</dd></div>
+<div><dt>Form the investigation panel</dt><dd>15 working days</dd></div>
+<div><dt>Complete the investigation report</dt><dd>2 months</dd></div>
+<div><dt>Investigate an appeal and decide</dt><dd>60 days</dd></div>
+</dl>
+<p class="caption">5 of the 15 deadlines. Which ones apply depends on the path a case takes.</p>
 </div>
-<div style="display: flex; flex-wrap: wrap">
-<div style="flex: 3 1 420px; padding: 24px; border-right: 1px solid #E2E8F0; display: flex; flex-direction: column; gap: 12px">
-<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #64748B">LLM draft · outcome notice</span>
-<div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 12px; width: 55%; background: #E2E8F0; border-radius: 4px"></div><div style="height: 10px; width: 100%; background: #F1F5F9; border-radius: 4px"></div><div style="height: 10px; width: 92%; background: #F1F5F9; border-radius: 4px"></div><div style="height: 10px; width: 96%; background: #F1F5F9; border-radius: 4px"></div><div style="height: 10px; width: 70%; background: #F1F5F9; border-radius: 4px"></div><div style="height: 10px; width: 88%; background: #F1F5F9; border-radius: 4px"></div></div>
-<p style="font-size: 13px; color: #64748B">Case A-0000 · Complainant [Employee A] · Respondent [Employee B]</p>
-</div>
-<div style="flex: 2 1 280px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
-<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #64748B">Automatic checks</span>
-<div style="display: flex; justify-content: space-between; font-size: 14px; padding: 10px 12px; background: #ECFDF5; border-radius: 8px"><span>Matches recorded decision</span><span style="font-weight: 600; color: #047857">Pass</span></div>
-<div style="display: flex; justify-content: space-between; font-size: 14px; padding: 10px 12px; background: #ECFDF5; border-radius: 8px"><span>Required fields present</span><span style="font-weight: 600; color: #047857">Pass</span></div>
-<div style="display: flex; justify-content: space-between; font-size: 14px; padding: 10px 12px; background: #FFF7ED; border-radius: 8px"><span>Output format</span><span style="font-weight: 600; color: #B45309">Check</span></div>
-<div style="display: flex; gap: 8px; margin-top: auto; padding-top: 8px">
-<button style="flex: 1; min-height: 44px; border-radius: 8px; border: 1px solid #CBD5E1; background: #FFFFFF; font-size: 14px; font-weight: 600; color: #334155">Edit</button>
-<button style="flex: 1; min-height: 44px; border-radius: 8px; border: 1px solid #334155; background: #334155; font-size: 14px; font-weight: 600; color: #FFFFFF">Approve</button>
-</div>
+<div class="mail">
+<div class="mailcard">
+<div class="bar"><b>Daily reminder email</b><span>invented case · in Chinese, as sent</span></div>
+<div id="mailbody" class="mailbody" lang="zh-Hant" aria-label="Sample overdue reminder email"></div>
 </div>
 </div>
 </div>
 </section>
 
-<section style="border-top: 1px solid #E2E8F0; padding-top: 24px">
-<dl style="margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 20px; align-items: baseline">
-<dt style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #64748B; padding-top: 2px; white-space: nowrap">Built with</dt><dd style="margin: 0; font-size: 14px; color: #475569; line-height: 1.6">Python · Flask · SQL Server · multimodal LLM</dd>
-<dt style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #64748B; padding-top: 2px; white-space: nowrap">How I built it</dt><dd style="margin: 0; font-size: 14px; color: #475569; line-height: 1.6">Requirements with HR through /grill-with-docs, specs with /to-spec, then vertical slices with /tdd and /code-review.</dd>
+<!-- Architecture -->
+<section class="sec" aria-labelledby="arch-h">
+<div class="sec-head">
+<p class="eyebrow">Architecture</p>
+<h2 id="arch-h">Open to the outside, data kept inside</h2>
+<p class="lede">The hard part was not case volume but access. Production-line staff have no company email and must be able to file from outside the network, while complaints and evidence are highly sensitive personal data.</p>
+</div>
+
+<div class="arch" role="img" aria-label="Architecture: employees file from the employee app or an intranet PC, former employees through a public web form, and HR works only on the intranet. The same Flask codebase is deployed twice: an internet-facing complaint portal that stores nothing, and an intranet deployment with the complaint portal, HR back office and a background worker. Both use shared core modules, which connect to SQL Server, file storage, company SSO, the HR data API, the mail relay and the company LLM gateway.">
+<div class="arch-row">
+<div class="node soft"><b>Employees</b><span>Employee app or intranet PC</span></div>
+<div class="node soft"><b>Former employees</b><span>Public web form</span></div>
+<div class="node soft"><b>HR</b><span>Intranet only · access by role</span></div>
+</div>
+<div class="link">sign in through company SSO</div>
+<div class="arch-row">
+<div class="zone out">
+<span class="badge">1</span>
+<p class="zl">Internet-facing</p>
+<div class="node app"><span class="badge">2</span><b>Complaint portal</b><span>File, upload evidence, check progress. Stores nothing.</span></div>
+</div>
+<div class="zone">
+<p class="zl">Company intranet · same codebase</p>
+<div class="arch-row">
+<div class="node app"><b>Complaint portal</b><span>Same module as outside</span></div>
+<div class="node app"><b>HR back office</b><span>Intake, assignment, forms, notices</span></div>
+<div class="node app"><span class="badge">4</span><b>Background worker</b><span>Mail queue, daily deadline check</span></div>
+</div>
+</div>
+</div>
+<div class="link">both run on one set of rules</div>
+<div class="gate">
+<span class="badge">3</span>
+<b>Shared core · Python / Flask</b>
+<span>Workflow &amp; deadlines · PDF forms · notices · LLM drafting · access control</span>
+</div>
+<div class="link">uses existing company services</div>
+<div class="arch-row">
+<div class="node"><b>SQL Server · file storage</b><span>Cases, evidence and PDFs, intranet only</span></div>
+<div class="node"><b>SSO · HR data API</b><span>No separate accounts or passwords</span></div>
+<div class="node"><b>Mail relay</b><span>All notices sent from inside</span></div>
+<div class="node"><b>LLM gateway</b><span>Company-approved multimodal model</span></div>
+</div>
+</div>
+
+<div class="g2">
+<div class="num-card"><span class="n">1</span><span class="t">One codebase, deployed by role</span><span class="d">The internet-facing server loads only the complaint portal; the HR back office never exists there. What passes QA is what runs in production.</span><span class="c">Config decides the role, so a startup check refuses to boot if the settings contradict each other.</span></div>
+<div class="num-card"><span class="n">2</span><span class="t">Nothing stored outside</span><span class="d">Evidence is forwarded to the intranet as it arrives, and emails are queued for the inside to send. A breached outer server holds no case data.</span><span class="c">Notices can arrive up to about five minutes later.</span></div>
+<div class="num-card"><span class="n">3</span><span class="t">Fill the official PDFs in place</span><span class="d">The legal forms can't change layout, so case data is written onto the original PDFs by field position. HR edits on the page and exports a PDF.</span><span class="c">Each form needs its field positions set up. Subsetting the Chinese font cut a PDF from about 21 MB to 0.2 MB.</span></div>
+<div class="num-card"><span class="n">4</span><span class="t">Background jobs in their own process</span><span class="d">Mail sending and the daily deadline check keep running through web restarts. A database lease lets only one machine run them, so no email goes out twice.</span><span class="c">One more process to deploy and monitor.</span></div>
+</div>
+</section>
+
+<section style="border-top:1px solid #E2E8F0;padding-top:24px">
+<dl style="margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;align-items:baseline">
+<dt style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#64748B;padding-top:2px;white-space:nowrap">Built with</dt><dd style="margin:0;font-size:14px;color:#475569;line-height:1.6">Python · Flask · SQL Server · Jinja2 · PyMuPDF · APScheduler · OIDC SSO · multimodal LLM</dd>
+<dt style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#64748B;padding-top:2px;white-space:nowrap">How I built it</dt><dd style="margin:0;font-size:14px;color:#475569;line-height:1.6">Requirements with HR through /grill-with-docs, specs with /to-spec, then vertical slices with /tdd and /code-review.</dd>
 </dl>
 </section>
 
-</div>
-</div>
+</main>
+
 <script>
 (function(){
-const data = [
-{ title: 'Complaint received', desc: 'HR logs the complaint. The system opens a case and starts the statutory deadline clocks.', docs: '[ intake form, auto-filled ]', due: '[ first statutory deadline ]', notice: '[ acknowledgement ]' },
-{ title: 'Initial review', desc: 'HR decides whether the case goes forward. [ Real stage name and rules to confirm ]', docs: '[ review record ]', due: '[ review deadline ]', notice: '[ notice to parties ]' },
-{ title: 'Investigation', desc: 'Interviews and evidence are collected. Daily reminders keep every deadline visible.', docs: '[ interview records ]', due: '[ investigation deadline ]', notice: '[ meeting notices ]' },
-{ title: 'Decision', desc: 'The decision is recorded. The LLM reads the scanned papers and drafts the outcome notice.', docs: '[ decision record ]', due: '[ decision deadline ]', notice: '[ LLM-drafted outcome notice ]' },
-{ title: 'Closure', desc: 'The case closes along one of five paths, each with its own documents and notices.', docs: '[ closure documents ]', due: '[ appeal window ]', notice: '[ closure notices ]' }
-];
-function show(i){var d=data[i];
-document.getElementById('cur-n').textContent=i+1;
-['title','desc','docs','due','notice'].forEach(function(k){document.getElementById('cur-'+k).textContent=d[k];});
-document.querySelectorAll('.step').forEach(function(b,k){b.classList.toggle('is-on',k===i);b.setAttribute('aria-pressed',k===i?'true':'false');});}
-document.querySelectorAll('.step').forEach(function(b){b.addEventListener('click',function(){show(+b.dataset.i);});});
-show(0);
+  var chapters=[
+    {short:'Complaint',sec:77,title:'The complainant files online and tracks progress',
+     gain:'No paper forms to fill in with HR, and no need to keep asking for updates.',
+     points:['Choose to file for yourself, then fill in sections on yourself, the respondent and what happened.',
+             'Evidence falls into six categories: describe it, upload screenshots, and add witnesses if there are any.',
+             'After submitting, "My cases" shows a seven-stage progress bar and what the current stage means.']},
+    {short:'Intake',sec:63,title:'HR reviews, accepts and assigns',
+     gain:'Every new case has an owner and deadlines from day one, and nothing is typed twice.',
+     points:['The intake contact sees the new case under "To assign". Its page lists the next step and each stage’s start and due dates.',
+             'The acceptance notice is pre-filled with the complainant, respondent, unit and dates.',
+             'One button accepts, notifies and assigns: the system sends the acceptance notice, the assignment notice and a reminder to file with the government reporting system.',
+             'Once that filing is done outside the system, the contact records it and the case moves to the investigator.']},
+    {short:'Deadlines',sec:27,title:'Deadline flags and overdue reminders',
+     gain:'Deadlines don’t depend on anyone’s memory. Overdue cases stand out at a glance.',
+     points:['Every case is flagged on track, attention, urgent or overdue.',
+             'The case overview filters by stage, investigator and deadline flag, to find the cases that need chasing.',
+             'The system also emails the investigator every day. A sample is shown further down this page.']},
+    {short:'Investigation',sec:98,title:'Investigation and review',
+     gain:'Each investigation step leaves a document and a timestamp.',
+     points:['Investigators see only the cases assigned to them.',
+             'When mediation fails and an investigation panel is formed, the system notifies the external law firm.',
+             'Interview times and places are recorded and the interview record is pre-filled. Signed copies and the investigation report are uploaded and filed with the case.',
+             'After the review meeting minutes and resolution are uploaded, HR records the committee’s finding. The system never decides it.']},
+    {short:'Decision letter',sec:74,title:'The LLM drafts the decision letter; HR checks it before sending',
+     gain:'The model takes over the reading and drafting. HR stays responsible for what is sent.',
+     points:['The decision letter’s three text fields (the decision, a summary of the complaint, and the facts and reasons) start empty.',
+             'Regenerating with AI reads the signed minutes and resolution and returns a draft in about 20 seconds.',
+             'HR checks each field and can edit it directly.',
+             'HR previews the emails to both parties and sends them. The system records when they were notified and starts the 30-day appeal window.'],
+     note:'Normally the draft is generated in the background once the decision is recorded. The recording triggers it by hand to show the step.'},
+    {short:'Closure',sec:62,title:'Both parties respond, and the case closes itself',
+     gain:'Each party decides separately. When everything required is done, the system closes the case.',
+     points:['The complainant sees the outcome and the appeal deadline, and chooses to accept without appeal.',
+             'The respondent signs in with their own account, sees a shorter view, and responds separately.',
+             'With no appeals, and the written notice and government filing both done, the case closes automatically and both parties are notified.']}
+  ];
+  var video=document.getElementById('video'), stepsEl=document.getElementById('steps'),
+      info=document.getElementById('info'), next=document.getElementById('next');
+  var current=-1, rate=1, buttons=[];
+  function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+  function el(tag,text,cls){var e=document.createElement(tag);if(text){e.textContent=text;}if(cls){e.className=cls;}return e;}
+  buttons=chapters.map(function(c,i){
+    var b=document.createElement('button');
+    b.type='button';b.className='step';b.setAttribute('aria-pressed','false');
+    b.innerHTML='<span class="k">'+(i+1)+' · '+fmt(c.sec)+'</span><span class="t"></span>';
+    b.querySelector('.t').textContent=c.short;
+    b.addEventListener('click',function(){select(i,true);});
+    stepsEl.appendChild(b);return b;
+  });
+  function select(i,play){
+    var c=chapters[i];
+    if(i!==current){
+      video.pause();
+      video.poster='assets/hr/ch'+(i+1)+'-poster.jpg';
+      video.src='assets/hr/ch'+(i+1)+'.mp4';
+      video.load();
+      current=i;
+    }
+    buttons.forEach(function(b,k){var on=k===i;b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',String(on));});
+    info.replaceChildren();
+    var l=el('div',null,'l'), r=el('div',null,'r');
+    l.appendChild(el('span','Chapter '+(i+1)+' of 6','k'));
+    l.appendChild(el('h3',c.title));
+    l.appendChild(el('p',c.gain,'gain'));
+    if(c.note){l.appendChild(el('p',c.note,'note'));}
+    var ul=el('ul');c.points.forEach(function(p){ul.appendChild(el('li',p));});r.appendChild(ul);
+    info.appendChild(l);info.appendChild(r);
+    next.classList.remove('ready');
+    if(i<chapters.length-1){next.hidden=false;next.textContent='Next: '+chapters[i+1].short+' →';}
+    else{next.hidden=true;}
+    if(play){var p=video.play();if(p&&p.catch){p.catch(function(){});}}
+  }
+  video.addEventListener('loadedmetadata',function(){video.playbackRate=rate;});
+  video.addEventListener('ended',function(){if(!next.hidden){next.classList.add('ready');}});
+  next.addEventListener('click',function(){select(current+1,true);});
+  Array.prototype.forEach.call(document.querySelectorAll('.speed button'),function(b){
+    b.addEventListener('click',function(){
+      rate=parseFloat(b.dataset.rate);video.playbackRate=rate;
+      Array.prototype.forEach.call(document.querySelectorAll('.speed button'),function(x){x.setAttribute('aria-pressed',String(x===b));});
+    });
+  });
+  select(0,false);
+
+  // Sample reminder email (invented case, static markup from the system template; link removed)
+  var mail='<div style="font-family:\'Microsoft JhengHei\',\'PingFang TC\',Arial,sans-serif;max-width:600px;margin:0 auto">'
+   +'<div style="background:linear-gradient(90deg,#14b8d4,#0e7490);padding:20px 24px;border-radius:8px 8px 0 0"><h2 style="color:#fff;margin:0;font-size:18px">🚨 案件期限已逾期</h2></div>'
+   +'<div style="background:#fff;border:1px solid #e2e8f0;border-top:none;padding:24px;border-radius:0 0 8px 8px">'
+   +'<p style="font-size:14px;color:#2d3748;margin:0 0 16px">示範調查人員 您好，</p>'
+   +'<p style="font-size:14px;color:#2d3748;margin:0 0 16px">以下案件有期限需要注意：</p>'
+   +'<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:16px">'
+   +'<tr style="background:#f8fafc"><td style="padding:10px 14px;color:#64748b;font-weight:600;width:35%;border-bottom:1px solid #e2e8f0">案件編號</td><td style="padding:10px 14px;border-bottom:1px solid #e2e8f0;font-family:monospace">DEMO-2026-001</td></tr>'
+   +'<tr><td style="padding:10px 14px;color:#64748b;font-weight:600;border-bottom:1px solid #e2e8f0">待處理步驟</td><td style="padding:10px 14px;border-bottom:1px solid #e2e8f0">完成調查報告（2個月）</td></tr>'
+   +'<tr style="background:#f8fafc"><td style="padding:10px 14px;color:#64748b;font-weight:600">期限狀態</td><td style="padding:10px 14px"><strong style="color:#c53030">已逾期 3 工作日</strong></td></tr>'
+   +'</table><p style="font-size:14px;color:#2d3748;margin:0">請盡快處理以避免逾期。</p>'
+   +'<div style="margin-top:24px;text-align:center"><span style="background:#0891b2;color:#fff;padding:12px 32px;border-radius:6px;font-weight:600;font-size:14px;display:inline-block">查看案件</span></div>'
+   +'<p style="margin:20px 0 0;font-size:12px;color:#94a3b8;text-align:center">此信件由職場霸凌申訴系統自動發送，請勿直接回覆。</p>'
+   +'</div></div>';
+  document.getElementById('mailbody').innerHTML=mail;
 })();
 </script>
 </body>
