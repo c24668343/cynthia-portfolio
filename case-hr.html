@@ -240,10 +240,10 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 </div>
 
 <div class="g2">
-<div class="num-card"><span class="n">1</span><span class="t">One codebase, deployed by role</span><span class="d">The internet-facing server loads only the complaint portal; the HR back office never exists there. What passes QA is what runs in production.</span><span class="c">Config decides the role, so a startup check refuses to boot if the settings contradict each other.</span></div>
-<div class="num-card"><span class="n">2</span><span class="t">Nothing stored outside</span><span class="d">Evidence is forwarded to the intranet as it arrives, and emails are queued for the inside to send. A breached outer server holds no case data.</span><span class="c">Notices can arrive up to about five minutes later.</span></div>
-<div class="num-card"><span class="n">3</span><span class="t">Fill the official PDFs in place</span><span class="d">The legal forms can't change layout, so case data is written onto the original PDFs by field position. HR edits on the page and exports a PDF.</span><span class="c">Each form needs its field positions set up. Subsetting the Chinese font cut a PDF from about 21 MB to 0.2 MB.</span></div>
-<div class="num-card"><span class="n">4</span><span class="t">Background jobs in their own process</span><span class="d">Mail sending and the daily deadline check keep running through web restarts. A database lease lets only one machine run them, so no email goes out twice.</span><span class="c">One more process to deploy and monitor.</span></div>
+<div class="num-card"><span class="n">1</span><span class="t">One codebase, deployed by role</span><span class="d">The internet-facing server loads only the complaint portal; the HR back office never exists there. What passes QA is what runs in production.</span></div>
+<div class="num-card"><span class="n">2</span><span class="t">Nothing stored outside</span><span class="d">Evidence is forwarded to the intranet as it arrives, and emails are queued for the inside to send. A breached outer server holds no case data.</span></div>
+<div class="num-card"><span class="n">3</span><span class="t">Fill the official PDFs in place</span><span class="d">The legal forms can't change layout, so case data is written onto the original PDFs by field position. HR edits on the page and exports a PDF.</span></div>
+<div class="num-card"><span class="n">4</span><span class="t">Background jobs in their own process</span><span class="d">Mail sending and the daily deadline check keep running through web restarts. A database lease lets only one machine run them, so no email goes out twice.</span></div>
 </div>
 </section>
 
