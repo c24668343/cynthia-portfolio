@@ -13,8 +13,24 @@ body{margin:0;background:#F8FAFC;color:#0F172A;font-family:'Inter',system-ui,san
 a{color:#0F766E;text-decoration:none}a:hover{color:#115E59;text-decoration:underline;text-underline-offset:3px}
 h1,h2,h3,p{margin:0}
 button{font-family:inherit;cursor:pointer}
-.pick{font-size:14px;font-weight:500;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #CBD5E1;background:#FFFFFF;color:#334155}
-.pick.is-on{font-weight:600;border-color:#0F766E;background:#0F766E;color:#FFFFFF}
+button:focus-visible,video:focus-visible{outline:2px solid #0F766E;outline-offset:3px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:#F1F5F9;border-radius:4px;padding:1px 5px}
+.wrap{max-width:1040px;margin:0 auto;padding:48px 32px 96px;box-sizing:border-box;display:flex;flex-direction:column;gap:80px}
+.sec{display:flex;flex-direction:column;gap:28px}
+.sec-head{display:flex;flex-direction:column;gap:8px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#0F766E}
+h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
+.lede{font-size:15px;color:#475569;line-height:1.65}
+.card{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.card .t{font-size:16px;font-weight:600}.card .d{font-size:14px;color:#64748B;line-height:1.65}
+.card .k{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9A3412}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tag{font-size:12px;font-weight:500;color:#475569;background:#F1F5F9;border-radius:999px;padding:4px 12px}
+.tag.on{font-weight:600;color:#FFFFFF;background:#0F766E}
+
+/* demo player */
 .player{background:#0F172A;border-radius:18px;padding:10px;box-shadow:0 20px 40px -24px rgba(15,23,42,.45)}
 .player video{display:block;width:100%;height:auto;aspect-ratio:1440/762;border-radius:10px;background:#0F172A}
 .steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
@@ -22,34 +38,128 @@ button{font-family:inherit;cursor:pointer}
 .step .k{font-size:11px;font-weight:700;color:#64748B;font-variant-numeric:tabular-nums}.step .t{font-size:13px;font-weight:600;line-height:1.3}
 .step:hover{border-color:#0F766E}
 .step.is-on{border-color:#0F766E;background:#0F766E;color:#FFFFFF}.step.is-on .k{color:#CCFBF1}
-@media (max-width:760px){.g5,.g4,.g3{grid-template-columns:repeat(2,minmax(0,1fr))!important}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* architecture */
+.arch{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:18px;padding:28px;display:flex;flex-direction:column}
+.arch-row{display:flex;gap:12px;align-items:stretch;flex-wrap:wrap}
+.node{flex:1 1 160px;box-sizing:border-box;border:1px solid #E2E8F0;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:3px;background:#FFFFFF;position:relative}
+.node b{font-size:14px;font-weight:600}.node span{font-size:12px;color:#64748B;line-height:1.5}
+.node.ext{background:#F1F5F9;border-color:transparent}
+.node.model{border-color:#99F6E4;background:#F0FDFA}
+.node.sm{flex:1 1 120px;padding:10px 12px}
+.zone{flex:1 1 300px;border:1.5px dashed #CBD5E1;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;position:relative}
+.zone>.zl{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#64748B}
+.zone.loop{border-color:#0F766E}
+.zone .note{font-size:12px;color:#64748B}
+.zone .arch-row{gap:10px}
+.zone>.node{flex:0 0 auto}
+.arch>.zone{flex:0 0 auto}
+.node .badge{color:#FFFFFF;font-size:12px;line-height:1}
+.link{display:flex;align-items:center;gap:10px;padding:6px 0 6px 22px;font-size:12px;color:#64748B;min-height:28px}
+.link::before{content:"";width:2px;align-self:stretch;background:#CBD5E1;border-radius:2px}
+.badge{position:absolute;top:-10px;right:-10px;width:24px;height:24px;border-radius:50%;background:#0F766E;color:#FFFFFF;font-size:12px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px #FFFFFF}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:12px;color:#64748B;margin-top:18px;padding-top:14px;border-top:1px solid #F1F5F9}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-2px;border:1px solid #E2E8F0;background:#FFFFFF}
+.legend .l-model::before{background:#F0FDFA;border-color:#99F6E4}
+.legend .l-ext::before{background:#F1F5F9;border-color:#F1F5F9}
+.num-card{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.num-card .n{width:26px;height:26px;border-radius:50%;background:#0F766E;color:#FFFFFF;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.num-card .t{font-size:16px;font-weight:600}.num-card .d{font-size:14px;color:#475569;line-height:1.65}
+
+/* search funnel */
+.search{display:flex;flex-wrap:wrap;gap:16px;align-items:stretch}
+.funnel{flex:2 1 520px;display:flex;flex-direction:column;gap:8px;align-items:center}
+.tier{width:var(--w);box-sizing:border-box;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;padding:14px 18px;display:grid;grid-template-columns:118px minmax(0,1fr);gap:2px 16px;align-items:baseline}
+.tier .v{grid-row:span 2;font-size:24px;font-weight:700;letter-spacing:-.02em;color:#0F766E;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tier .t{font-size:14px;font-weight:600}.tier .d{font-size:13px;color:#64748B;line-height:1.5}
+.tier.hi{background:#0F172A;border-color:#0F172A}.tier.hi .v{color:#5EEAD4}.tier.hi .t{color:#FFFFFF}.tier.hi .d{color:#CBD5E1}
+.side{flex:1 1 260px;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.side svg{width:100%;height:auto;display:block;border-radius:10px;background:#F8FAFC}
+.side .t{font-size:16px;font-weight:600}.side .d{font-size:14px;color:#475569;line-height:1.65}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #E2E8F0;border-bottom:1px solid #E2E8F0}
+.stats.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stat{padding:22px 20px;display:flex;flex-direction:column;gap:6px;border-left:1px solid #E2E8F0}
+.stat:first-child{border-left:0;padding-left:0}
+.stat .l{font-size:13px;color:#475569;font-weight:500}
+.stat .v{font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat .c{font-size:13px;color:#64748B;line-height:1.5}
+
+/* scoring */
+.fit{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.fit.dark{border-color:#0F766E}
+.fit .h{font-size:17px;font-weight:600}
+.fit .k{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#64748B}
+.fit p{font-size:15px;color:#334155;line-height:1.65}
+.fit .cost{font-size:13px;color:#64748B;line-height:1.6;border-top:1px solid #E2E8F0;padding-top:12px}
+.takeaway{background:#F0FDFA;border-left:3px solid #0F766E;border-radius:0 12px 12px 0;padding:18px 22px;font-size:15px;line-height:1.7;color:#134E4A}
+.takeaway strong{color:#0F172A}
+.cal{counter-reset:c;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.cal li{border-top:2px solid #0F766E;padding-top:12px;display:flex;flex-direction:column;gap:4px}
+.cal li::before{counter-increment:c;content:"0" counter(c);font-size:12px;font-weight:700;color:#0F766E}
+.cal b{font-size:14px;font-weight:600}.cal span{font-size:13px;color:#64748B;line-height:1.55}
+
+/* repair rounds */
+.rounds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden}
+.round{padding:20px;display:flex;flex-direction:column;gap:6px;border-left:1px solid #E2E8F0;position:relative}
+.round:first-child{border-left:0}
+.round .k{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#0F766E}
+.round .t{font-size:15px;font-weight:600}.round .d{font-size:13px;color:#64748B;line-height:1.55}
+.round.end{background:#FFF7ED}.round.end .k{color:#9A3412}
+
+@media (max-width:860px){
+  .steps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+  .step{flex:0 0 132px;scroll-snap-align:start}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats.s3{grid-template-columns:1fr}
+  .stat:nth-child(3){border-left:0;padding-left:0}
+  .stat:nth-child(n+3){border-top:1px solid #E2E8F0}
+  .stats.s3 .stat{border-left:0;padding-left:0}
+  .stats.s3 .stat+.stat{border-top:1px solid #E2E8F0}
+  .cal,.rounds{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .round:nth-child(3){border-left:0}
+  .round:nth-child(n+3){border-top:1px solid #E2E8F0}
+  .tier{width:100%}
+}
+@media (max-width:760px){
+  .wrap{padding:36px 20px 72px;gap:64px}
+  h1{font-size:36px!important}
+  .g2,.g3,.g4,.cal,.rounds{grid-template-columns:1fr}
+  .round{border-left:0}.round+.round{border-top:1px solid #E2E8F0}
+  .arch{padding:20px 16px}
+  .arch-row>.node{flex:1 1 100%!important}
+  .zone .arch-row>.node.sm{flex:1 1 40%!important}
+  .tier{grid-template-columns:1fr}.tier .v{grid-row:auto}
+  .stat .v{font-size:28px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header style="position: sticky; top: 0; z-index: 50; background: rgba(248,250,252,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid #E2E8F0">
-<div style="max-width: 1040px; margin: 0 auto; padding: 0 32px; height: 64px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between">
-<a href="index.html" style="font-size: 16px; font-weight: 700; color: #0F172A">Cynthia Pan</a>
-<a href="index.html#work" style="font-size: 14px; font-weight: 600">All work</a>
+<header style="position:sticky;top:0;z-index:50;background:rgba(248,250,252,0.92);backdrop-filter:blur(12px);border-bottom:1px solid #E2E8F0">
+<div style="max-width:1040px;margin:0 auto;padding:0 32px;height:64px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between">
+<a href="index.html" style="font-size:16px;font-weight:700;color:#0F172A">Cynthia Pan</a>
+<a href="index.html#work" style="font-size:14px;font-weight:600">All work</a>
 </div>
 </header>
-<div style="font-family: 'Inter', system-ui, sans-serif; color: #0F172A; background: #F8FAFC; width: 100%">
-<div style="max-width: 1040px; margin: 0 auto; padding: 48px 32px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: 72px">
 
-<div style="display: flex; flex-direction: column; gap: 20px">
-<a href="index.html#work" style="font-size: 14px; font-weight: 600">← All work</a>
-<div style="display: flex; gap: 8px; flex-wrap: wrap">
-<span style="font-size: 12px; font-weight: 600; color: #FFFFFF; background: #0F766E; border-radius: 999px; padding: 4px 12px">Google ADK</span>
-<span style="font-size: 12px; font-weight: 500; color: #475569; background: #F1F5F9; border-radius: 999px; padding: 4px 12px">Personal project · Jul–Aug 2026</span>
+<main class="wrap">
+
+<div style="display:flex;flex-direction:column;gap:20px">
+<a href="index.html#work" style="font-size:14px;font-weight:600">← All work</a>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<span class="tag on">Google ADK</span>
+<span class="tag">Personal project · 2026</span>
 </div>
-<h1 style="font-size: 52px; line-height: 1.05; font-weight: 700; letter-spacing: -0.03em">RunDoodle</h1>
-<p style="font-size: 19px; line-height: 1.6; color: #334155">A multi-agent system that turns a plain-language request (a place, a distance and a shape) into a GPS-art route you can actually run, previews it on a map and exports it as GPX.</p>
+<h1 style="font-size:52px;line-height:1.05;font-weight:700;letter-spacing:-0.03em">RunDoodle</h1>
+<p style="font-size:19px;line-height:1.6;color:#334155">Say “10 km near Taipei Main Station, draw a rabbit.” A pipeline of Google ADK agents sketches the rabbit, fits it onto real walkable streets, scores how much it still looks like a rabbit, and hands back a loop you can run, with a map preview and a GPX file.</p>
 </div>
 
-<section id="demo" style="display: flex; flex-direction: column; gap: 20px" aria-labelledby="demo-h">
-<div style="display: flex; flex-direction: column; gap: 8px">
-<p style="font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #0F766E">Demo</p>
-<h2 id="demo-h" style="font-size: 30px; font-weight: 700; letter-spacing: -0.02em">From one sentence to a runnable route</h2>
-<p style="font-size: 15px; color: #475569; line-height: 1.6">Recorded on the local build (the UI is in Chinese). The request: a 10 km dinosaur-shaped loop starting and ending at Taipei Main Station.</p>
+<!-- Demo -->
+<section class="sec" id="demo" aria-labelledby="demo-h">
+<div class="sec-head">
+<p class="eyebrow">Demo</p>
+<h2 id="demo-h">From one sentence to a runnable route</h2>
+<p class="lede">Recorded on the local build (the UI is in Chinese). The request: a 10 km dinosaur-shaped loop around Taipei Main Station.</p>
 </div>
 <div class="player">
 <video id="demo-video" controls muted playsinline preload="metadata" poster="assets/rundoodle/demo-poster.jpg" aria-label="Screen recording of RunDoodle: a route request is typed, the agents check off each stage, the dinosaur route appears on a Taipei map with its score and GPX export, then saved routes in Chicago and Taipei are reopened">
@@ -59,99 +169,177 @@ button{font-family:inherit;cursor:pointer}
 <div class="steps" id="steps" role="group" aria-label="Jump to a stage"></div>
 </section>
 
-<section style="display: flex; flex-direction: column; gap: 28px">
-<div style="display: flex; flex-direction: column; gap: 8px">
-<p style="font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #0F766E">How it works</p>
-<h2 style="font-size: 30px; font-weight: 700; letter-spacing: -0.02em">Five agents, one quality gate</h2>
+<!-- Architecture -->
+<section class="sec" aria-labelledby="arch-h">
+<div class="sec-head">
+<p class="eyebrow">Architecture</p>
+<h2 id="arch-h">Models propose, code decides</h2>
+<p class="lede">Models do what only they can: read the request, draw a sketch, look at a picture and say what it is. Everything with a threshold (whether a design passes, which placement wins, when a loop stops) is plain Python, so a model can never talk its way past a gate.</p>
 </div>
-<div class="g5" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px">
-<div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 700; color: #0F766E">01</span><span style="font-size: 15px; font-weight: 600">Intent parsing</span><span style="font-size: 13px; color: #64748B; line-height: 1.5">Place, distance, shape</span></div>
-<div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 700; color: #0F766E">02</span><span style="font-size: 15px; font-weight: 600">Shape design</span><span style="font-size: 13px; color: #64748B; line-height: 1.5">Draws the outline</span></div>
-<div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 700; color: #0F766E">03</span><span style="font-size: 15px; font-weight: 600">Road network</span><span style="font-size: 13px; color: #64748B; line-height: 1.5">OSM streets around the area</span></div>
-<div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 700; color: #0F766E">04</span><span style="font-size: 15px; font-weight: 600">Placement search</span><span style="font-size: 13px; color: #64748B; line-height: 1.5">KDTree pre-screen, top 3 routed</span></div>
-<div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 700; color: #0F766E">05</span><span style="font-size: 15px; font-weight: 600">Evaluation</span><span style="font-size: 13px; color: #64748B; line-height: 1.5">Scores the result</span></div>
+
+<div class="arch" role="img" aria-label="Architecture: a Flask API runs an ADK SequentialAgent pipeline. Stage one parses intent and checks whether the subject can be drawn; stage two geocodes the place and cuts a walking network from a local Taiwan map. Stage three is a design loop of up to three sketches: generate line art, extract lines, label parts, join into one stroke, fit to street scale and run a blind check. Stage four searches placements offline, stage five routes the top three through Google Routes with OSRM as fallback, stage six judges shape similarity and recognizability, and a summary agent writes the result.">
+<div class="arch-row">
+<div class="node ext" style="flex:0 1 190px"><b>Runner</b><span>Types one sentence, gets a map and GPX</span></div>
+<div class="node"><b>Flask API</b><span>Map preview · GPX export · saved routes</span></div>
+<div class="node"><b>rundoodle_pipeline</b><span>ADK SequentialAgent · shared session state</span></div>
+<div class="node ext" style="flex:0 1 200px"><b>Model API</b><span>Via LiteLLM: text, vision, image generation</span></div>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
-<div style="flex: 2 1 420px; background: #0F172A; color: #FFFFFF; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
-<p style="font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #5EEAD4">Quality gate</p>
-<div style="display: flex; gap: 10px; flex-wrap: wrap">
-<span style="font-size: 13px; border: 1px solid #334155; border-radius: 8px; padding: 8px 12px">Multimodal visual judge</span>
-<span style="font-size: 13px; border: 1px solid #334155; border-radius: 8px; padding: 8px 12px">Deterministic geometry checks</span>
-<span style="font-size: 13px; border: 1px solid #334155; border-radius: 8px; padding: 8px 12px">Discrete Fréchet similarity</span>
+<div class="link">runs each stage in order</div>
+<div class="arch-row">
+<div class="zone">
+<p class="zl">① Understand</p>
+<div class="arch-row">
+<div class="node model sm"><b>Intent</b><span>Place, distance, shape</span></div>
+<div class="node sm"><b>Intent review</b><span>Overrides the model’s guesses by rule</span></div>
+<div class="node model sm"><b>Subject planner</b><span>Drawable? Which inner details matter?</span></div>
 </div>
-<p style="font-size: 14px; color: #CBD5E1; line-height: 1.6">A failed design is retried a bounded number of times. If it still fails, routing stops and the user gets a structured failure report instead of a bad route.</p>
 </div>
-<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 12px">
-<div style="flex: 1; background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 14px; padding: 18px"><p style="font-size: 14px; font-weight: 600; color: #065F46">Pass →</p><p style="font-size: 14px; color: #065F46; margin-top: 4px">Route on map + GPX export</p></div>
-<div style="flex: 1; background: #FFF7ED; border: 1px solid #FED7AA; border-radius: 14px; padding: 18px"><p style="font-size: 14px; font-weight: 600; color: #9A3412">Fail →</p><p style="font-size: 14px; color: #9A3412; margin-top: 4px">Structured failure report</p></div>
+<div class="zone" style="flex:0 1 280px">
+<p class="zl">② Street network</p>
+<div class="node"><b>Local walking network</b><span>All of Taiwan from OpenStreetMap, 1.34 M intersections. A 6 km radius is cut in under a second.</span></div>
 </div>
+</div>
+<div class="link">built-in shapes (heart, star…) skip straight to placement</div>
+<div class="zone loop">
+<span class="badge">4</span>
+<p class="zl">③ Design loop · LoopAgent, up to 3 sketches</p>
+<div class="arch-row">
+<div class="node model sm"><span class="badge">1</span><b>Sketch</b><span>Image model, fixed style template</span></div>
+<div class="node sm"><b>Extract lines</b><span>Skeletonize into nodes and segments</span></div>
+<div class="node model sm"><b>Label parts</b><span>Outline, inner detail or noise</span></div>
+<div class="node sm"><b>One stroke</b><span>Bridge gaps, Euler circuit</span></div>
+<div class="node sm"><b>Fit to scale</b><span>Enlarge or drop details smaller than a block</span></div>
+<div class="node model sm"><span class="badge">2</span><b>Blind check</b><span>“What is this?” without the subject</span></div>
+</div>
+<p class="note">Any step fails → a fresh sketch, not a text-patched one. Three failures → no routing, the user sees why.</p>
+</div>
+<div class="link">one closed outline, ≤ 100 control points</div>
+<div class="arch-row">
+<div class="node"><span class="badge">3</span><b>④ Placement search</b><span>~60,000 tries on the local network, no API calls</span></div>
+<div class="node ext"><b>⑤ Routing</b><span>Top 3 via Google Routes → OSRM fallback, dead-end spurs removed</span></div>
+<div class="node model"><span class="badge">2</span><b>⑥ Route judge</b><span>Fréchet similarity + blind recognition, picked by rule</span></div>
+<div class="node model" style="flex:0 1 160px"><b>Summary</b><span>2–4 sentences, honest on failure</span></div>
+</div>
+<div class="legend"><span class="l-model">Calls a model</span><span>Pure Python, no model</span><span class="l-ext">External service or user</span></div>
+</div>
+
+<div class="g2">
+<div class="num-card"><span class="n">1</span><span class="t">Draw first, geometry in code</span><span class="d">Having a language model write the outline as SVG hit its limits. Instead, an image model draws a minimal one-line sketch, and code turns it into geometry: skeletonize, join into a single closed stroke, simplify to control points. The model never writes a coordinate.</span></div>
+<div class="num-card"><span class="n">2</span><span class="t">Gates in code, not prompts</span><span class="d">Judges are custom <code>BaseAgent</code>s, not <code>LlmAgent</code>s with an <code>exit_loop</code> tool. The model only reports what it sees; Python compares that with thresholds and decides pass, retry or stop.</span></div>
+<div class="num-card"><span class="n">3</span><span class="t">Search locally, route sparingly</span><span class="d">The expensive call is real routing. Tens of thousands of placements are tried on a downloaded street network; only the best 3 are sent to Google Routes.</span></div>
+<div class="num-card"><span class="n">4</span><span class="t">Scoped loop exits</span><span class="d">ADK’s <code>escalate</code> has no scope: a design passing its inner check also ended the outer repair loop. A barrier around the design stage forwards copies of events with escalate cleared, so only the route judge can end the outer loop.</span></div>
 </div>
 </section>
 
-<section style="display: flex; flex-direction: column; gap: 24px">
-<div style="display: flex; flex-direction: column; gap: 8px">
-<p style="font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #0F766E">Results</p>
-<h2 style="font-size: 30px; font-weight: 700; letter-spacing: -0.02em">Routes it generated</h2>
-<p style="font-size: 15px; color: #475569">Pick a route. In the real page this map is live (Leaflet + saved GeoJSON), so it works without any API key.</p>
+<!-- Placement search -->
+<section class="sec" aria-labelledby="search-h">
+<div class="sec-head">
+<p class="eyebrow">Placement search</p>
+<h2 id="search-h">Try thousands offline, pay for three</h2>
+<p class="lede">Where the shape sits, how it is turned and how big it is decides whether streets keep it recognizable. Each layer is cheaper than the next, so the slow, paid step only sees the best few.</p>
 </div>
-<div style="display: flex; gap: 8px; flex-wrap: wrap">
-<button class="pick is-on" data-i="0" aria-pressed="true">Route 1</button>
-<button class="pick" data-i="1" aria-pressed="false">Route 2</button>
-<button class="pick" data-i="2" aria-pressed="false">Route 3</button>
-<button class="pick" data-i="3" aria-pressed="false">Route 4</button>
-<button class="pick" data-i="4" aria-pressed="false">Route 5</button>
-<button class="pick" data-i="5" aria-pressed="false">Route 6</button>
+<div class="search">
+<div class="funnel">
+<div class="tier" style="--w:100%"><span class="v">~60,000</span><span class="t">Candidate placements</span><span class="d">400 start intersections × 6 sharpest corners × 5 rotations × 5 sizes</span></div>
+<div class="tier" style="--w:90%"><span class="v">2,000</span><span class="t">Kept by a KD-tree pre-screen</span><span class="d">Mean distance from control points to the nearest street node. Drops shapes over rivers and parks in ~1 s.</span></div>
+<div class="tier" style="--w:80%"><span class="v">1–2k</span><span class="t">Routed offline</span><span class="d">Shortest paths on the local network, ~35 ms each, scored by Fréchet similarity</span></div>
+<div class="tier" style="--w:70%"><span class="v">~200</span><span class="t">Refined around the top 5</span><span class="d">Nearby intersections, neighbouring rotations and sizes</span></div>
+<div class="tier hi" style="--w:60%"><span class="v">3</span><span class="t">Sent to Google Routes</span><span class="d">Different start points. Split into 25-waypoint requests; OSRM if Google fails.</span></div>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 16px">
-<div style="flex: 2 1 480px; aspect-ratio: 4 / 3; background: #E2E8F0; border-radius: 14px; display: flex; align-items: center; justify-content: center; position: relative">
-<div style="position: absolute; inset: 16px; border: 2px dashed #94A3B8; border-radius: 10px"></div>
-<p style="font-size: 15px; font-weight: 600; color: #475569; text-align: center; padding: 0 32px">[ Interactive map · <span id="route-label">Route 1</span> route ]</p>
-</div>
-<div style="flex: 1 1 240px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 18px">
-<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #64748B">Request</span><span style="font-size: 15px">[ the prompt you typed ]</span></div>
-<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #64748B">Distance</span><span style="font-size: 15px">[ km ]</span></div>
-<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #64748B">Fréchet similarity</span><span style="font-size: 15px">[ score ]</span></div>
-<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #64748B">Retries used</span><span style="font-size: 15px">[ n ]</span></div>
-<span style="font-size: 14px; font-weight: 600; color: #0F766E; margin-top: auto">Download GPX ↓</span>
-</div>
-</div>
-</section>
-
-<section style="display: flex; flex-direction: column; gap: 24px">
-<div style="display: flex; flex-direction: column; gap: 8px">
-<p style="font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #0F766E">Evaluation</p>
-<h2 style="font-size: 30px; font-weight: 700; letter-spacing: -0.02em">Can the AI judge be trusted?</h2>
-<p style="font-size: 15px; color: #475569; line-height: 1.6">A blind test of 10 themes × 3 runs compared the multimodal judge with human review, to see where the judge agrees with people and where it does not.</p>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 16px">
-<div style="flex: 1 1 400px; min-height: 280px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px; display: flex; align-items: center; justify-content: center; padding: 24px"><p style="font-size: 15px; font-weight: 600; color: #64748B; text-align: center">[ Chart: AI judge vs human, per theme ]</p></div>
-<div style="flex: 1 1 400px; min-height: 280px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px; display: flex; flex-direction: column; gap: 12px; padding: 24px">
-<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #9A3412">A rejected design</span>
-<div style="flex: 1; background: #F8FAFC; border-radius: 10px; display: flex; align-items: center; justify-content: center"><p style="font-size: 14px; color: #64748B">[ shape image ]</p></div>
-<code style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; background: #0F172A; color: #E2E8F0; border-radius: 8px; padding: 12px; white-space: pre-line">[ excerpt of the structured failure report ]</code>
+<div class="side">
+<svg viewBox="0 0 280 200" role="img" aria-label="Illustration: the runner's location sits at the centre of a dashed circle on a street grid. A heart-shaped route extends beyond the circle, and its bottom corner is pinned to an intersection inside the circle, marked as the start.">
+<g stroke="#E2E8F0" stroke-width="1">
+<path d="M0 25H280M0 55H280M0 85H280M0 115H280M0 145H280M0 175H280M25 0V200M65 0V200M105 0V200M145 0V200M185 0V200M225 0V200M265 0V200"/>
+</g>
+<circle cx="105" cy="145" r="46" fill="#0F766E" fill-opacity=".06" stroke="#0F766E" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M145 145 L95 95 C72 72 88 30 120 38 C134 42 142 52 145 62 C148 52 156 42 170 38 C202 30 218 72 195 95 Z" fill="none" stroke="#0F172A" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="105" cy="145" r="5" fill="#64748B"/>
+<text x="105" y="168" font-size="11" fill="#475569" text-anchor="middle" font-family="Inter,sans-serif">you</text>
+<circle cx="145" cy="145" r="7" fill="#0F766E" stroke="#FFFFFF" stroke-width="2"/>
+<text x="157" y="160" font-size="11" fill="#0F766E" font-weight="700" font-family="Inter,sans-serif">start</text>
+</svg>
+<span class="t">Your location is a start area, not the centre</span>
+<span class="d">Any intersection within about 3 km can be the start. One of the shape’s sharpest corners is pinned exactly to it, since corners are what streets blur first. The rest of the shape may extend beyond the circle.</span>
 </div>
 </div>
-<div class="g3" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
-<div style="border-top: 2px solid #0F766E; padding-top: 14px"><p style="font-size: 32px; font-weight: 700; color: #0F766E">213</p><p style="font-size: 14px; color: #475569">Python offline tests</p></div>
-<div style="border-top: 2px solid #0F766E; padding-top: 14px"><p style="font-size: 32px; font-weight: 700; color: #0F766E">16</p><p style="font-size: 14px; color: #475569">Frontend offline tests</p></div>
-<div style="border-top: 2px solid #0F766E; padding-top: 14px"><p style="font-size: 32px; font-weight: 700; color: #0F766E">10 × 3</p><p style="font-size: 14px; color: #475569">Blind-test themes × runs</p></div>
+<div class="stats s3">
+<div class="stat"><span class="l">Offline search</span><span class="v">~45 s</span><span class="c">Hard 60 s budget; it moves on with the best so far</span></div>
+<div class="stat"><span class="l">Model calls, free shape</span><span class="v">13</span><span class="c">When the first sketch passes; +4 per extra sketch</span></div>
+<div class="stat"><span class="l">End to end</span><span class="v">1.5–2 min</span><span class="c">Sketch, search, routing and judging</span></div>
 </div>
 </section>
 
-<section style="border-top: 1px solid #E2E8F0; padding-top: 24px">
-<dl style="margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 20px; align-items: baseline">
-<dt style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #64748B; padding-top: 2px; white-space: nowrap">Built with</dt><dd style="margin: 0; font-size: 14px; color: #475569; line-height: 1.6">Python · Google ADK · LiteLLM · Flask · OSM · OSRM · Google Routes · Google Maps · pytest</dd>
-<dt style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #64748B; padding-top: 2px; white-space: nowrap">How I built it</dt><dd style="margin: 0; font-size: 14px; color: #475569; line-height: 1.6">Claude Code with Matt Pocock&#39;s skills: spec, vertical slices, TDD, code review. Design trade-offs recorded as ADRs.</dd>
+<!-- Scoring and evaluation -->
+<section class="sec" aria-labelledby="eval-h">
+<div class="sec-head">
+<p class="eyebrow">Evaluation</p>
+<h2 id="eval-h">Two questions, two scores</h2>
+<p class="lede">“Does the route follow the outline?” and “Would a person recognize it?” are different questions. Each score answers one of them and is used for one job. They are never blended into a single weighted number.</p>
+</div>
+<div class="g2">
+<div class="fit">
+<span class="h">Shape similarity · discrete Fréchet</span>
+<span class="k">Answers</span>
+<p>Does the route trace the outline, in the right order? Picture walking the outline while a dog walks the route, neither going backwards: how short can the leash be?</p>
+<span class="k">Used for</span>
+<p>Ranking every placement in the search. Computed in milliseconds, no model involved.</p>
+<p class="cost">Distance is in no score. A recognizable 11 km rabbit beats an unrecognizable one at exactly 10 km; a gap over ±20% is shown as a note.</p>
+</div>
+<div class="fit dark">
+<span class="h">Recognizability · blind AI judge</span>
+<span class="k">Answers</span>
+<p>Seeing only the route, with no hint of the subject, can a vision model name it? It gives its first answer and top 5 guesses.</p>
+<span class="k">Used for</span>
+<p>Picking among the final 3 routes, and triggering repair when none is recognizable.</p>
+<p class="cost">A judge version only gates after it passes calibration against human labels. Until then its guess is shown to the user, and ranking falls back to Fréchet.</p>
+</div>
+</div>
+<div class="takeaway"><strong>The judge is never the search target.</strong> The search optimizes Fréchet only, and the judge sees just the last three routes. That way the search can’t learn to please the judge instead of people.</div>
+<ol class="cal" aria-label="Calibrating the judge">
+<li><b>Human labels</b><span>Each route image is judged by a person, without seeing the AI’s answer or the sketch</span></li>
+<li><b>Held-out set</b><span>Split into tuning and validation; validation never touches prompt changes</span></li>
+<li><b>Precision first</b><span>A false pass is the costly error: the user gets a “success” nobody can read</span></li>
+<li><b>Versioned</b><span>Prompt, model, rendering and dataset change together, or it is a new judge</span></li>
+</ol>
+<div class="stats">
+<div class="stat"><span class="l">Python offline tests</span><span class="v">213</span></div>
+<div class="stat"><span class="l">Frontend offline tests</span><span class="v">16</span></div>
+<div class="stat"><span class="l">Blind test, AI vs human</span><span class="v">10 × 3</span><span class="c">Themes × runs</span></div>
+<div class="stat"><span class="l">Architecture decisions</span><span class="v">10</span><span class="c">Recorded as ADRs</span></div>
+</div>
+</section>
+
+<!-- Failure handling -->
+<section class="sec" aria-labelledby="fail-h">
+<div class="sec-head">
+<p class="eyebrow">Failure handling</p>
+<h2 id="fail-h">When it can’t, it says so</h2>
+<p class="lede">A route that is declared a success but looks like nothing is worse than no route. When the judge recognizes none of the three, an outer loop repairs the design, cheapest fix first.</p>
+</div>
+<div class="rounds" role="list" aria-label="Repair rounds">
+<div class="round" role="listitem"><span class="k">Round 1</span><span class="t">Normal run</span><span class="d">Design, search, route, judge. Recognizable → done.</span></div>
+<div class="round" role="listitem"><span class="k">Round 2 · rescale</span><span class="t">Enlarge the worst part</span><span class="d">Only the most distorted part grows 1.25× or 1.5×. No new sketch.</span></div>
+<div class="round" role="listitem"><span class="k">Round 3 · redraw</span><span class="t">New sketch</span><span class="d">Same search rules. No widening the search to get lucky.</span></div>
+<div class="round end" role="listitem"><span class="k">Still unclear</span><span class="t">Best route, with a warning</span><span class="d">Shows what the AI thought it was and that it may not look enough like the subject.</span></div>
+</div>
+<div class="g2">
+<div class="card"><span class="k">Not drawable</span><span class="t">Scenes, words, a donut</span><span class="d">Only one concrete thing per route. A donut’s hole can’t join its ring in one stroke, so the user gets the reason and a suggested rewrite.</span></div>
+<div class="card"><span class="k">Design fails</span><span class="t">Three sketches, none pass</span><span class="d">Nothing is routed and no upbeat summary is written. The closest sketch and the reason it failed are shown instead.</span></div>
+<div class="card"><span class="k">Too small for the streets</span><span class="t">Details below one block</span><span class="d">Their part is enlarged first; if still too small, the detail is dropped and the result says which one, and how long a run would keep it.</span></div>
+<div class="card"><span class="k">Services down</span><span class="t">No map data or routing</span><span class="d">The start area shrinks step by step from 3 km to 0.1 km; Google Routes falls back to OSRM. Each attempt is logged.</span></div>
+</div>
+</section>
+
+<section style="border-top:1px solid #E2E8F0;padding-top:24px">
+<dl style="margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;align-items:baseline">
+<dt style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#64748B;padding-top:2px;white-space:nowrap">Built with</dt><dd style="margin:0;font-size:14px;color:#475569;line-height:1.6">Python · Google ADK · LiteLLM · Flask · OpenStreetMap · OSRM · Google Routes · Google Maps · pytest</dd>
+<dt style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#64748B;padding-top:2px;white-space:nowrap">How I built it</dt><dd style="margin:0;font-size:14px;color:#475569;line-height:1.6">Claude Code with Matt Pocock&#39;s skills: spec, vertical slices, TDD, code review. Design trade-offs recorded as ADRs.</dd>
 </dl>
 </section>
 
-</div>
-</div>
+</main>
+
 <script>
-document.querySelectorAll('.pick').forEach(function(b){b.addEventListener('click',function(){
-document.querySelectorAll('.pick').forEach(function(o){o.classList.remove('is-on');o.setAttribute('aria-pressed','false')});
-b.classList.add('is-on');b.setAttribute('aria-pressed','true');
-document.getElementById('route-label').textContent=b.textContent;});});
 (function(){
   var steps=[[0,'Request'],[6,'Agents at work'],[16,'Route on the map'],[18,'GPX export'],[22,'Saved routes'],[28,'Reopen: Chicago'],[42,'Reopen: heart']];
   var video=document.getElementById('demo-video'), el=document.getElementById('steps');
@@ -167,7 +355,7 @@ document.getElementById('route-label').textContent=b.textContent;});});
   function highlight(){
     var t=video.currentTime||0, idx=0;
     for(var i=0;i<steps.length;i++){if(t>=steps[i][0]-0.05){idx=i;}}
-    buttons.forEach(function(b,i){var on=i===idx;b.classList.toggle('is-on',on);b.setAttribute('aria-current',on?'step':'false');});
+    buttons.forEach(function(b,i){var on=i===idx;b.classList.toggle('is-on',on);if(on){b.setAttribute('aria-current','step');}else{b.removeAttribute('aria-current');}});
   }
   video.addEventListener('timeupdate',highlight);video.addEventListener('seeked',highlight);highlight();
 })();
