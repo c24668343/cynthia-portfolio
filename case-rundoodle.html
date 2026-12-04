@@ -151,7 +151,7 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 <span class="tag">Personal project · 2026</span>
 </div>
 <h1 style="font-size:52px;line-height:1.05;font-weight:700;letter-spacing:-0.03em">RunDoodle</h1>
-<p style="font-size:19px;line-height:1.6;color:#334155">Say “10 km near Taipei Main Station, draw a rabbit.” A pipeline of Google ADK agents sketches the rabbit, fits it onto real walkable streets, scores how much it still looks like a rabbit, and hands back a loop you can run, with a map preview and a GPX file.</p>
+<p style="font-size:19px;line-height:1.6;color:#334155">Say “10 km around Taipei Main Station, draw a little dinosaur.” A pipeline of Google ADK agents turns the dinosaur into an outline, fits it onto real walkable streets, scores how much the route still looks like a dinosaur, and hands back a loop you can run, with a map preview and a GPX file.</p>
 </div>
 
 <!-- Demo -->
@@ -199,17 +199,17 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 <div class="node"><b>Local walking network</b><span>All of Taiwan from OpenStreetMap, 1.34 M intersections. A 6 km radius is cut in under a second.</span></div>
 </div>
 </div>
-<div class="link">built-in shapes (heart, star…) skip straight to placement</div>
+<div class="link">built-in shapes with a ready-made outline skip straight to placement</div>
 <div class="zone loop">
 <span class="badge">4</span>
 <p class="zl">③ Design loop · LoopAgent, up to 3 sketches</p>
 <div class="arch-row">
 <div class="node model sm"><span class="badge">1</span><b>Sketch</b><span>Image model, fixed style template</span></div>
 <div class="node sm"><b>Extract lines</b><span>Skeletonize into nodes and segments</span></div>
-<div class="node model sm"><b>Label parts</b><span>Outline, inner detail or noise</span></div>
+<div class="node model sm"><b>Label parts</b><span>Head, tail, legs, inner detail or noise</span></div>
 <div class="node sm"><b>One stroke</b><span>Bridge gaps, Euler circuit</span></div>
-<div class="node sm"><b>Fit to scale</b><span>Enlarge or drop details smaller than a block</span></div>
-<div class="node model sm"><span class="badge">2</span><b>Blind check</b><span>“What is this?” without the subject</span></div>
+<div class="node sm"><b>Fit to scale</b><span>An eye smaller than a block is enlarged or dropped</span></div>
+<div class="node model sm"><span class="badge">2</span><b>Blind check</b><span>“What is this?” Must say dinosaur, untold</span></div>
 </div>
 <p class="note">Any step fails → a fresh sketch, not a text-patched one. Three failures → no routing, the user sees why.</p>
 </div>
@@ -236,30 +236,31 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 <div class="sec-head">
 <p class="eyebrow">Placement search</p>
 <h2 id="search-h">Try thousands offline, pay for three</h2>
-<p class="lede">Where the shape sits, how it is turned and how big it is decides whether streets keep it recognizable. Each layer is cheaper than the next, so the slow, paid step only sees the best few.</p>
+<p class="lede">Where the dinosaur sits, how it is turned and how big it is decides whether the streets keep it looking like a dinosaur. Each layer is cheaper than the next, so the slow, paid step only sees the best few.</p>
 </div>
 <div class="search">
 <div class="funnel">
 <div class="tier" style="--w:100%"><span class="v">~60,000</span><span class="t">Candidate placements</span><span class="d">400 start intersections × 6 sharpest corners × 5 rotations × 5 sizes</span></div>
-<div class="tier" style="--w:90%"><span class="v">2,000</span><span class="t">Kept by a KD-tree pre-screen</span><span class="d">Mean distance from control points to the nearest street node. Drops shapes over rivers and parks in ~1 s.</span></div>
+<div class="tier" style="--w:90%"><span class="v">2,000</span><span class="t">Kept by a KD-tree pre-screen</span><span class="d">Mean distance from control points to the nearest street node. Drops dinosaurs that would sit over a river or park in ~1 s.</span></div>
 <div class="tier" style="--w:80%"><span class="v">1–2k</span><span class="t">Routed offline</span><span class="d">Shortest paths on the local network, ~35 ms each, scored by Fréchet similarity</span></div>
 <div class="tier" style="--w:70%"><span class="v">~200</span><span class="t">Refined around the top 5</span><span class="d">Nearby intersections, neighbouring rotations and sizes</span></div>
 <div class="tier hi" style="--w:60%"><span class="v">3</span><span class="t">Sent to Google Routes</span><span class="d">Different start points. Split into 25-waypoint requests; OSRM if Google fails.</span></div>
 </div>
 <div class="side">
-<svg viewBox="0 0 280 200" role="img" aria-label="Illustration: the runner's location sits at the centre of a dashed circle on a street grid. A heart-shaped route extends beyond the circle, and its bottom corner is pinned to an intersection inside the circle, marked as the start.">
+<svg viewBox="0 0 280 200" role="img" aria-label="Illustration: the runner's location sits at the centre of a dashed circle on a street grid. A dinosaur-shaped route stretches beyond the circle, and the tip of its tail is pinned to an intersection inside the circle, marked as the start.">
 <g stroke="#E2E8F0" stroke-width="1">
 <path d="M0 25H280M0 55H280M0 85H280M0 115H280M0 145H280M0 175H280M25 0V200M65 0V200M105 0V200M145 0V200M185 0V200M225 0V200M265 0V200"/>
 </g>
-<circle cx="105" cy="145" r="46" fill="#0F766E" fill-opacity=".06" stroke="#0F766E" stroke-width="1.5" stroke-dasharray="5 4"/>
-<path d="M145 145 L95 95 C72 72 88 30 120 38 C134 42 142 52 145 62 C148 52 156 42 170 38 C202 30 218 72 195 95 Z" fill="none" stroke="#0F172A" stroke-width="3" stroke-linejoin="round"/>
-<circle cx="105" cy="145" r="5" fill="#64748B"/>
-<text x="105" y="168" font-size="11" fill="#475569" text-anchor="middle" font-family="Inter,sans-serif">you</text>
-<circle cx="145" cy="145" r="7" fill="#0F766E" stroke="#FFFFFF" stroke-width="2"/>
-<text x="157" y="160" font-size="11" fill="#0F766E" font-weight="700" font-family="Inter,sans-serif">start</text>
+<circle cx="70" cy="155" r="44" fill="#0F766E" fill-opacity=".06" stroke="#0F766E" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M105 145 Q140 118 160 100 Q185 82 210 95 L230 60 Q235 42 250 42 Q264 44 259 56 L243 61 Q236 82 229 112 L229 142 L218 142 L215 124 L188 126 L185 142 L173 142 L168 124 Q140 130 105 145 Z" fill="none" stroke="#0F172A" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="250" cy="50" r="2" fill="#0F172A"/>
+<circle cx="70" cy="155" r="5" fill="#64748B"/>
+<text x="70" y="178" font-size="11" fill="#475569" text-anchor="middle" font-family="Inter,sans-serif">you</text>
+<circle cx="105" cy="145" r="7" fill="#0F766E" stroke="#FFFFFF" stroke-width="2"/>
+<text x="98" y="132" font-size="11" fill="#0F766E" font-weight="700" text-anchor="end" font-family="Inter,sans-serif">start</text>
 </svg>
 <span class="t">Your location is a start area, not the centre</span>
-<span class="d">Any intersection within about 3 km can be the start. One of the shape’s sharpest corners is pinned exactly to it, since corners are what streets blur first. The rest of the shape may extend beyond the circle.</span>
+<span class="d">Any intersection within about 3 km can be the start. A sharp corner of the dinosaur, such as the tip of its tail, is pinned exactly to it, since corners are what streets blur first. The rest of the dinosaur may stretch beyond the circle.</span>
 </div>
 </div>
 <div class="stats s3">
@@ -280,15 +281,15 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 <div class="fit">
 <span class="h">Shape similarity · discrete Fréchet</span>
 <span class="k">Answers</span>
-<p>Does the route trace the outline, in the right order? Picture walking the outline while a dog walks the route, neither going backwards: how short can the leash be?</p>
+<p>Does the route trace the dinosaur’s outline in the right order: tail, back, neck, head, legs? Picture walking the outline while a dog walks the route, neither going backwards: how short can the leash be?</p>
 <span class="k">Used for</span>
 <p>Ranking every placement in the search. Computed in milliseconds, no model involved.</p>
-<p class="cost">Distance is in no score. A recognizable 11 km rabbit beats an unrecognizable one at exactly 10 km; a gap over ±20% is shown as a note.</p>
+<p class="cost">Distance is in no score. A recognizable 11 km dinosaur beats an unrecognizable one at exactly 10 km; a gap over ±20% is shown as a note.</p>
 </div>
 <div class="fit dark">
 <span class="h">Recognizability · blind AI judge</span>
 <span class="k">Answers</span>
-<p>Seeing only the route, with no hint of the subject, can a vision model name it? It gives its first answer and top 5 guesses.</p>
+<p>Shown only the route and never told the subject, does a vision model say “dinosaur”? It gives its first answer and top 5 guesses.</p>
 <span class="k">Used for</span>
 <p>Picking among the final 3 routes, and triggering repair when none is recognizable.</p>
 <p class="cost">A judge version only gates after it passes calibration against human labels. Until then its guess is shown to the user, and ranking falls back to Fréchet.</p>
@@ -296,7 +297,7 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 </div>
 <div class="takeaway"><strong>The judge is never the search target.</strong> The search optimizes Fréchet only, and the judge sees just the last three routes. That way the search can’t learn to please the judge instead of people.</div>
 <ol class="cal" aria-label="Calibrating the judge">
-<li><b>Human labels</b><span>Each route image is judged by a person, without seeing the AI’s answer or the sketch</span></li>
+<li><b>Human labels</b><span>A person judges each route image (is that a dinosaur?) without seeing the AI’s answer or the sketch</span></li>
 <li><b>Held-out set</b><span>Split into tuning and validation; validation never touches prompt changes</span></li>
 <li><b>Precision first</b><span>A false pass is the costly error: the user gets a “success” nobody can read</span></li>
 <li><b>Versioned</b><span>Prompt, model, rendering and dataset change together, or it is a new judge</span></li>
@@ -318,14 +319,14 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 </div>
 <div class="rounds" role="list" aria-label="Repair rounds">
 <div class="round" role="listitem"><span class="k">Round 1</span><span class="t">Normal run</span><span class="d">Design, search, route, judge. Recognizable → done.</span></div>
-<div class="round" role="listitem"><span class="k">Round 2 · rescale</span><span class="t">Enlarge the worst part</span><span class="d">Only the most distorted part grows 1.25× or 1.5×. No new sketch.</span></div>
+<div class="round" role="listitem"><span class="k">Round 2 · rescale</span><span class="t">Enlarge the worst part</span><span class="d">Only the most distorted part, say a tail the streets flattened, grows 1.25× or 1.5×. No new sketch.</span></div>
 <div class="round" role="listitem"><span class="k">Round 3 · redraw</span><span class="t">New sketch</span><span class="d">Same search rules. No widening the search to get lucky.</span></div>
-<div class="round end" role="listitem"><span class="k">Still unclear</span><span class="t">Best route, with a warning</span><span class="d">Shows what the AI thought it was and that it may not look enough like the subject.</span></div>
+<div class="round end" role="listitem"><span class="k">Still unclear</span><span class="t">Best route, with a warning</span><span class="d">Shows what the AI saw instead (“a lizard?”) and warns it may not look enough like a dinosaur.</span></div>
 </div>
 <div class="g2">
-<div class="card"><span class="k">Not drawable</span><span class="t">Scenes, words, a donut</span><span class="d">Only one concrete thing per route. A donut’s hole can’t join its ring in one stroke, so the user gets the reason and a suggested rewrite.</span></div>
+<div class="card"><span class="k">Not drawable</span><span class="t">Scenes, words, two things at once</span><span class="d">One concrete thing per route. “A dinosaur hatching from an egg” gets the reason and a suggested rewrite: describe just the dinosaur.</span></div>
 <div class="card"><span class="k">Design fails</span><span class="t">Three sketches, none pass</span><span class="d">Nothing is routed and no upbeat summary is written. The closest sketch and the reason it failed are shown instead.</span></div>
-<div class="card"><span class="k">Too small for the streets</span><span class="t">Details below one block</span><span class="d">Their part is enlarged first; if still too small, the detail is dropped and the result says which one, and how long a run would keep it.</span></div>
+<div class="card"><span class="k">Too small for the streets</span><span class="t">An eye smaller than a block</span><span class="d">The dinosaur’s head is enlarged first; if still too small, the detail is dropped and the result says which one, and how long a run would keep it.</span></div>
 <div class="card"><span class="k">Services down</span><span class="t">No map data or routing</span><span class="d">The start area shrinks step by step from 3 km to 0.1 km; Google Routes falls back to OSRM. Each attempt is logged.</span></div>
 </div>
 </section>
