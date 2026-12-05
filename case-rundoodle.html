@@ -69,7 +69,7 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 /* search funnel */
 .search{display:flex;flex-wrap:wrap;gap:16px;align-items:stretch}
 .funnel{flex:2 1 520px;display:flex;flex-direction:column;gap:8px;align-items:center}
-.tier{width:var(--w);box-sizing:border-box;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;padding:14px 18px;display:grid;grid-template-columns:118px minmax(0,1fr);gap:2px 16px;align-items:baseline}
+.tier{width:var(--w);flex:1 1 0;box-sizing:border-box;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;padding:8px 18px;display:grid;grid-template-columns:118px minmax(0,1fr);gap:2px 16px;align-items:baseline;align-content:center}
 .tier .v{grid-row:span 2;font-size:24px;font-weight:700;letter-spacing:-.02em;color:#0F766E;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tier .t{font-size:14px;font-weight:600}.tier .d{font-size:13px;color:#64748B;line-height:1.5}
 .tier.hi{background:#0F172A;border-color:#0F172A}.tier.hi .v{color:#5EEAD4}.tier.hi .t{color:#FFFFFF}.tier.hi .d{color:#CBD5E1}
@@ -118,7 +118,7 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
   .cal,.rounds{grid-template-columns:repeat(2,minmax(0,1fr))}
   .round:nth-child(3){border-left:0}
   .round:nth-child(n+3){border-top:1px solid #E2E8F0}
-  .tier{width:100%}
+  .tier{width:100%;flex:0 0 auto}
 }
 @media (max-width:760px){
   .wrap{padding:36px 20px 72px;gap:64px}
@@ -128,7 +128,7 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
   .arch{padding:20px 16px}
   .arch-row>.node{flex:1 1 100%!important}
   .zone .arch-row>.node.sm{flex:1 1 40%!important}
-  .tier{grid-template-columns:1fr}.tier .v{grid-row:auto}
+  .tier{grid-template-columns:1fr;flex:0 0 auto}.tier .v{grid-row:auto}
   .stat .v{font-size:28px}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
@@ -241,10 +241,10 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 <div class="search">
 <div class="funnel">
 <div class="tier" style="--w:100%"><span class="v">~60,000</span><span class="t">Candidate placements</span><span class="d">400 start intersections × 6 sharpest corners × 5 rotations × 5 sizes</span></div>
-<div class="tier" style="--w:90%"><span class="v">2,000</span><span class="t">Kept by a KD-tree pre-screen</span><span class="d">Mean distance from control points to the nearest street node. Drops shapes that would sit over a river or park in ~1 s.</span></div>
-<div class="tier" style="--w:80%"><span class="v">1–2k</span><span class="t">Routed offline</span><span class="d">Shortest paths on the loaded network, ~35 ms each, scored by Fréchet similarity</span></div>
-<div class="tier" style="--w:70%"><span class="v">~200</span><span class="t">Refined around the top 5</span><span class="d">Nearby intersections, neighbouring rotations and sizes</span></div>
-<div class="tier hi" style="--w:60%"><span class="v">3</span><span class="t">Sent to Google Routes</span><span class="d">Different start points. Split into 25-waypoint requests; OSRM if Google fails.</span></div>
+<div class="tier" style="--w:92%"><span class="v">2,000</span><span class="t">Kept by a KD-tree pre-screen</span><span class="d">Mean distance from control points to the nearest street node. Drops shapes that would sit over a river or park in ~1 s.</span></div>
+<div class="tier" style="--w:84%"><span class="v">1–2k</span><span class="t">Routed offline</span><span class="d">Shortest paths on the loaded network, ~35 ms each, scored by Fréchet similarity</span></div>
+<div class="tier" style="--w:76%"><span class="v">~200</span><span class="t">Refined around the top 5</span><span class="d">Nearby intersections, neighbouring rotations and sizes</span></div>
+<div class="tier hi" style="--w:68%"><span class="v">3</span><span class="t">Sent to Google Routes</span><span class="d">Different start points, 25 waypoints per request; OSRM if Google fails.</span></div>
 </div>
 <div class="side">
 <svg viewBox="0 0 280 200" role="img" aria-label="Illustration: the runner's location sits at the centre of a dashed circle on a street grid. A heart-shaped route extends beyond the circle, and its bottom corner is pinned to an intersection inside the circle, marked as the start.">
