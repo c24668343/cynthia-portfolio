@@ -204,12 +204,12 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 <span class="badge">4</span>
 <p class="zl">③ Design loop · LoopAgent, up to 3 sketches</p>
 <div class="arch-row">
-<div class="node model sm"><span class="badge">1</span><b>Sketch</b><span>Image model draws a minimal one-line sketch (black on white)</span></div>
-<div class="node sm"><b>Extract lines</b><span>Skeletonize into nodes and segments</span></div>
-<div class="node model sm"><b>Label parts</b><span>Head, tail, legs, inner detail or noise</span></div>
-<div class="node sm"><b>One stroke</b><span>Bridge gaps, then trace every line once with the fewest retraced segments</span></div>
-<div class="node sm"><b>Fit to scale</b><span>Details smaller than a street block get enlarged or dropped</span></div>
-<div class="node model sm"><span class="badge">2</span><b>Blind check</b><span>“What is this?” Must say dinosaur, untold</span></div>
+<div class="node model sm"><span class="badge">1</span><b>Sketch</b><span>Image model draws a one-line sketch</span></div>
+<div class="node sm"><b>Extract lines</b><span>Lines → nodes and segments</span></div>
+<div class="node model sm"><b>Label parts</b><span>Head, tail, legs, detail or noise</span></div>
+<div class="node sm"><b>One stroke</b><span>Join into one loop, fewest retraces</span></div>
+<div class="node sm"><b>Fit to scale</b><span>Enlarge or drop tiny details</span></div>
+<div class="node model sm"><span class="badge">2</span><b>Blind check</b><span>“What is this?” Must say dinosaur</span></div>
 </div>
 <p class="note">Any step fails → a fresh sketch, not a text-patched one. Three failures → no routing, the user sees why.</p>
 </div>
