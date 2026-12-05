@@ -93,6 +93,11 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 .tier .v{flex:0 0 92px;font-size:22px;font-weight:700;letter-spacing:-.02em;color:#0F766E;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tier .t{font-size:14px;color:#334155;line-height:1.5}
 .tier.hi{background:#0F172A;border-color:#0F172A}.tier.hi .v{color:#5EEAD4}.tier.hi .t{color:#E2E8F0}
+.search{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.search .funnel{flex:2 1 480px}
+.side{flex:1 1 240px;align-self:stretch;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.side svg{width:100%;height:auto;display:block;border-radius:10px;background:#F8FAFC}
+.side .t{font-size:15px;font-weight:600}.side .d{font-size:13px;color:#475569;line-height:1.6}
 .funnel-note{font-size:13px;color:#64748B;text-align:center}
 
 @media (max-width:860px){
@@ -224,8 +229,9 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 <div class="sec-head">
 <p class="eyebrow">Placement search</p>
 <h2 id="search-h">Try 60,000 placements, keep three</h2>
-<p class="lede">Your location is a start area of about 3 km, not the centre: a sharp corner of the shape is pinned to an intersection inside it. Each layer is cheaper than the next, so only the best few reach real routing.</p>
+<p class="lede">Where the shape sits, how it is turned and how big it is decides whether the streets keep it recognizable. Each layer is cheaper than the next, so only the best few reach real routing.</p>
 </div>
+<div class="search">
 <div class="funnel">
 <div class="tier" style="--w:100%"><span class="v">~60,000</span><span class="t">Candidates: 400 start intersections × 6 corners × 5 rotations × 5 sizes</span></div>
 <div class="tier" style="--w:92%"><span class="v">2,000</span><span class="t">Kept by a KD-tree pre-screen in ~1 s</span></div>
@@ -233,6 +239,22 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 <div class="tier" style="--w:76%"><span class="v">~200</span><span class="t">Refined around the top 5</span></div>
 <div class="tier hi" style="--w:68%"><span class="v">3</span><span class="t">Final routes, each from a different start point</span></div>
 <p class="funnel-note">About 45 s offline, with a hard 60 s budget.</p>
+</div>
+<div class="side">
+<svg viewBox="0 0 280 200" role="img" aria-label="Illustration: the runner's location sits at the centre of a dashed circle on a street grid. A heart-shaped route extends beyond the circle, and its bottom corner is pinned to an intersection inside the circle, marked as the start.">
+<g stroke="#E2E8F0" stroke-width="1">
+<path d="M0 25H280M0 55H280M0 85H280M0 115H280M0 145H280M0 175H280M25 0V200M65 0V200M105 0V200M145 0V200M185 0V200M225 0V200M265 0V200"/>
+</g>
+<circle cx="105" cy="145" r="46" fill="#0F766E" fill-opacity=".06" stroke="#0F766E" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M145 145 L95 95 C72 72 88 30 120 38 C134 42 142 52 145 62 C148 52 156 42 170 38 C202 30 218 72 195 95 Z" fill="none" stroke="#0F172A" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="105" cy="145" r="5" fill="#64748B"/>
+<text x="105" y="168" font-size="11" fill="#475569" text-anchor="middle" font-family="Inter,sans-serif">you</text>
+<circle cx="145" cy="145" r="7" fill="#0F766E" stroke="#FFFFFF" stroke-width="2"/>
+<text x="157" y="160" font-size="11" fill="#0F766E" font-weight="700" font-family="Inter,sans-serif">start</text>
+</svg>
+<span class="t">Your location is a start area, not the centre</span>
+<span class="d">Any intersection within about 3 km can be the start. A sharp corner of the shape is pinned exactly to it, since corners are what streets blur first.</span>
+</div>
 </div>
 </section>
 
