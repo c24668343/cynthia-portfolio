@@ -106,6 +106,17 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 .round .t{font-size:15px;font-weight:600}.round .d{font-size:13px;color:#64748B;line-height:1.55}
 .round.end{background:#FFF7ED}.round.end .k{color:#9A3412}
 
+/* problems */
+.issues{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden}
+.issue{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) 104px;gap:8px 24px;padding:16px 22px;border-top:1px solid #E2E8F0;align-items:start}
+.issue:first-child{border-top:0}
+.issue.head{background:#F8FAFC;padding:10px 22px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#64748B}
+.issue .p{font-size:14px;font-weight:600;line-height:1.55}
+.issue .f{font-size:14px;color:#475569;line-height:1.6}
+.pill{justify-self:start;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;background:#F0FDFA;color:#0F766E;white-space:nowrap}
+.pill.open{background:#FFF7ED;color:#9A3412}
+@media (max-width:760px){.issue{grid-template-columns:1fr}.issue.head{display:none}}
+
 @media (max-width:860px){
   .steps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
   .step{flex:0 0 132px;scroll-snap-align:start}
@@ -151,7 +162,7 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 <span class="tag">Personal project · 2026</span>
 </div>
 <h1 style="font-size:52px;line-height:1.05;font-weight:700;letter-spacing:-0.03em">RunDoodle</h1>
-<p style="font-size:19px;line-height:1.6;color:#334155">Say “10 km around Taipei Main Station, draw a little dinosaur.” A pipeline of Google ADK agents turns the dinosaur into an outline, fits it onto real walkable streets, scores how much the route still looks like a dinosaur, and hands back a loop you can run, with a map preview and a GPX file.</p>
+<p style="font-size:19px;line-height:1.6;color:#334155">Say “15 km from Chicago, shaped like a dog.” A pipeline of Google ADK agents draws three dog sketches, keeps the one the streets can carry best, fits it onto real walkable streets and hands back a loop you can run, with a map preview and a GPX file.</p>
 </div>
 
 <!-- Demo -->
@@ -174,60 +185,64 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 <div class="sec-head">
 <p class="eyebrow">Architecture</p>
 <h2 id="arch-h">Models propose, code decides</h2>
-<p class="lede">Models do what only they can: read the request, draw a sketch, look at a picture and say what it is. Everything with a threshold (whether a design passes, which placement wins, when a loop stops) is plain Python, so a model can never talk its way past a gate.</p>
+<p class="lede">Models do what only they can: read the request, draw a sketch, look at a picture and say what it is. Everything with a threshold (whether a sketch passes, which placement wins, which route is returned) is plain Python, so a model can never talk its way past a gate.</p>
 </div>
 
-<div class="arch" role="img" aria-label="Architecture: a Flask API runs an ADK SequentialAgent pipeline. Stage one parses intent and checks whether the subject can be drawn; stage two geocodes the place and cuts a walking network from OpenStreetMap data. Stage three is a design loop of up to three sketches: generate line art, extract lines, label parts, join into one stroke, fit to street scale and run a blind check. Stage four searches placements offline, stage five routes the top three through Google Routes with OSRM as fallback, stage six judges shape similarity and recognizability, and a summary agent writes the result.">
+<div class="arch" role="img" aria-label="Architecture: a Flask API runs an ADK SequentialAgent pipeline. Stage one parses intent, reviews it and checks whether the subject can be drawn as one stroke; stage two geocodes the place and cuts a walking network, preprocessed from OpenStreetMap for Taiwan or downloaded elsewhere. Stage three draws three sketches in parallel; each is turned into lines, labelled, joined into one stroke, fitted to street scale and blind-checked, and the ones that pass are trial-placed on the streets so the best fit is kept. Stage four searches placements offline, stage five routes the top three on the same local network with Google Routes and OSRM as fallbacks, stage six picks a route by shape similarity, and a summary agent writes the result.">
 <div class="arch-row">
 <div class="node ext" style="flex:0 1 190px"><b>Runner</b><span>Types one sentence, gets a map and GPX</span></div>
 <div class="node"><b>Flask API</b><span>Map preview · GPX export · saved routes</span></div>
 <div class="node"><b>rundoodle_pipeline</b><span>ADK SequentialAgent · shared session state</span></div>
 <div class="node ext" style="flex:0 1 200px"><b>Model API</b><span>Via LiteLLM: text, vision, image generation</span></div>
 </div>
-<div class="link">runs each stage in order</div>
+<div class="link">runs each stage in order; a subject that can’t be drawn stops before any map data loads</div>
 <div class="arch-row">
 <div class="zone">
 <p class="zl">① Understand</p>
 <div class="arch-row">
 <div class="node model sm"><b>Intent</b><span>Place, distance, shape</span></div>
-<div class="node sm"><b>Intent review</b><span>Is it a built-in shape? No distance given?</span></div>
-<div class="node model sm"><b>Subject planner</b><span>Drawable? Which inner details matter?</span></div>
+<div class="node sm"><b>Intent review</b><span>Built-in shape? Distance missing or “no limit”?</span></div>
+<div class="node model sm"><b>Subject planner</b><span>One stroke possible? Which inner details matter?</span></div>
 </div>
 </div>
 <div class="zone" style="flex:0 1 280px">
 <p class="zl">② Street network</p>
-<div class="node"><b>Walking network</b><span>OpenStreetMap data, cut to the area around you</span></div>
+<div class="node"><b>Walking network</b><span>Taiwan: preprocessed from OpenStreetMap, cut in under a second. Elsewhere: downloaded on demand.</span></div>
 </div>
 </div>
-<div class="link">built-in shapes with a ready-made outline skip straight to placement</div>
+<div class="link">the little dinosaur, the one built-in shape, skips straight to placement</div>
 <div class="zone loop">
-<span class="badge">4</span>
-<p class="zl">③ Design loop · LoopAgent, up to 3 sketches</p>
+<span class="badge">3</span>
+<p class="zl">③ Design · 3 sketches in parallel</p>
 <div class="arch-row">
 <div class="node model sm"><span class="badge">1</span><b>Sketch</b><span>Image model draws a one-line sketch</span></div>
 <div class="node sm"><b>Extract lines</b><span>Lines → nodes and segments</span></div>
-<div class="node model sm"><b>Label parts</b><span>Head, tail, legs, detail or noise</span></div>
-<div class="node sm"><b>One stroke</b><span>Join into one loop, fewest retraces</span></div>
+<div class="node model sm"><b>Label parts</b><span>Head, body, legs, detail or noise</span></div>
+<div class="node sm"><b>One stroke</b><span>Join into one loop; too cluttered → rejected</span></div>
 <div class="node sm"><b>Fit to scale</b><span>Enlarge or drop tiny details</span></div>
-<div class="node model sm"><span class="badge">2</span><b>Blind check</b><span>“What is this?” Must say dinosaur</span></div>
+<div class="node model sm"><span class="badge">2</span><b>Blind check</b><span>“What is this?” Must say dog</span></div>
 </div>
-<p class="note">Any step fails → a fresh sketch, not a text-patched one. Three failures → no routing, the user sees why.</p>
+<div class="arch-row">
+<div class="node"><b>Trial placement</b><span>Each sketch that passed is test-fitted on the local streets</span></div>
+<div class="node"><b>Keep one</b><span>Best street fit wins; uncluttered sketches first</span></div>
+</div>
+<p class="note">A sketch that fails any step is dropped, never patched from text feedback. All three fail → no routing, the user sees why.</p>
 </div>
 <div class="link">one closed outline, ≤ 100 control points</div>
 <div class="arch-row">
-<div class="node"><span class="badge">3</span><b>④ Placement search</b><span>~60,000 tries on the loaded network, no API calls</span></div>
-<div class="node ext"><b>⑤ Routing</b><span>Top 3 via Google Routes → OSRM fallback, dead-end spurs removed</span></div>
-<div class="node model"><span class="badge">2</span><b>⑥ Route judge</b><span>Fréchet similarity + blind recognition, picked by rule</span></div>
+<div class="node"><b>④ Placement search</b><span>~60,000 tries on the local network, no API calls</span></div>
+<div class="node"><span class="badge">4</span><b>⑤ Routing</b><span>Top 3 on the same local network; Google Routes → OSRM only as fallback; spurs removed</span></div>
+<div class="node model"><span class="badge">2</span><b>⑥ Route judge</b><span>Picks by shape similarity; AI’s top-5 guesses logged</span></div>
 <div class="node model" style="flex:0 1 160px"><b>Summary</b><span>2–4 sentences, honest on failure</span></div>
 </div>
 <div class="legend"><span class="l-model">Calls a model</span><span>Pure Python, no model</span><span class="l-ext">External service or user</span></div>
 </div>
 
 <div class="g2">
-<div class="num-card"><span class="n">1</span><span class="t">Draw first, geometry in code</span><span class="d">Having a language model write the outline as SVG hit its limits. Instead, an image model draws a minimal one-line sketch, and code turns it into geometry: skeletonize, join into a single closed stroke, simplify to control points. The model never writes a coordinate.</span></div>
-<div class="num-card"><span class="n">2</span><span class="t">Gates in code, not prompts</span><span class="d">Judges are custom <code>BaseAgent</code>s, not <code>LlmAgent</code>s with an <code>exit_loop</code> tool. The model only reports what it sees; Python compares that with thresholds and decides pass, retry or stop.</span></div>
-<div class="num-card"><span class="n">3</span><span class="t">Search locally, route sparingly</span><span class="d">The expensive call is real routing. Tens of thousands of placements are tried on a downloaded street network; only the best 3 are sent to Google Routes.</span></div>
-<div class="num-card"><span class="n">4</span><span class="t">Scoped loop exits</span><span class="d">ADK’s <code>escalate</code> has no scope: a design passing its inner check also ended the outer repair loop. A barrier around the design stage forwards copies of events with escalate cleared, so only the route judge can end the outer loop.</span></div>
+<div class="num-card"><span class="n">1</span><span class="t">Draw first, geometry in code</span><span class="d">Having a language model write the outline as SVG got 1 in 30 outlines past a human check. Now an image model draws a minimal one-line sketch, and code turns it into geometry: skeletonize, join into a single closed stroke, simplify to control points. The model never writes a coordinate.</span></div>
+<div class="num-card"><span class="n">2</span><span class="t">Gates in code, not prompts</span><span class="d">Judges are custom <code>BaseAgent</code>s, not <code>LlmAgent</code>s with an <code>exit_loop</code> tool. The model only reports what it sees; Python compares that with thresholds and decides pass, drop or pick.</span></div>
+<div class="num-card"><span class="n">3</span><span class="t">Three sketches, keep the one streets can carry</span><span class="d">A sketch that passes the blind check can still fit the streets badly. Three are drawn in parallel; each one that passes is trial-placed on the local network, and the best fit goes on. In parallel this takes 79–100 s on the 10 km tests, against 131 s one after another.</span></div>
+<div class="num-card"><span class="n">4</span><span class="t">Route on the network you searched</span><span class="d">Google Routes picks its own paths between control points, so routes crossed where the outline doesn’t. Final routes now use the same local network as the search, with extra waypoints at most 1.5 blocks apart and designed retraces walked back on the same street. New crossings in the rabbit test: 28 → 5.</span></div>
 </div>
 </section>
 
@@ -235,16 +250,16 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 <section class="sec" aria-labelledby="search-h">
 <div class="sec-head">
 <p class="eyebrow">Placement search</p>
-<h2 id="search-h">Try thousands offline, pay for three</h2>
-<p class="lede">Where the shape sits, how it is turned and how big it is decides whether the streets keep it recognizable. Each layer is cheaper than the next, so the slow, paid step only sees the best few.</p>
+<h2 id="search-h">Try 60,000 placements, keep three</h2>
+<p class="lede">Where the shape sits, how it is turned and how big it is decides whether the streets keep it recognizable. All of it runs on a walking network loaded in memory. Each layer is cheaper than the next, so the slow steps only see the best few.</p>
 </div>
 <div class="search">
 <div class="funnel">
 <div class="tier" style="--w:100%"><span class="v">~60,000</span><span class="t">Candidate placements</span><span class="d">400 start intersections × 6 sharpest corners × 5 rotations × 5 sizes</span></div>
 <div class="tier" style="--w:92%"><span class="v">2,000</span><span class="t">Kept by a KD-tree pre-screen</span><span class="d">Mean distance from control points to the nearest street node. Drops shapes that would sit over a river or park in ~1 s.</span></div>
-<div class="tier" style="--w:84%"><span class="v">1–2k</span><span class="t">Routed offline</span><span class="d">Shortest paths on the loaded network, ~35 ms each, scored by Fréchet similarity</span></div>
+<div class="tier" style="--w:84%"><span class="v">1–2k</span><span class="t">Routed offline</span><span class="d">Shortest paths, ~35 ms each, scored by Fréchet similarity. A detour over 3× the straight line counts as unreachable.</span></div>
 <div class="tier" style="--w:76%"><span class="v">~200</span><span class="t">Refined around the top 5</span><span class="d">Nearby intersections, neighbouring rotations and sizes</span></div>
-<div class="tier hi" style="--w:68%"><span class="v">3</span><span class="t">Sent to Google Routes</span><span class="d">Different start points, 25 waypoints per request; OSRM if Google fails.</span></div>
+<div class="tier hi" style="--w:68%"><span class="v">3</span><span class="t">Final routes</span><span class="d">Different start points, routed on the same network; Google Routes, then OSRM, only if that fails.</span></div>
 </div>
 <div class="side">
 <svg viewBox="0 0 280 200" role="img" aria-label="Illustration: the runner's location sits at the centre of a dashed circle on a street grid. A heart-shaped route extends beyond the circle, and its bottom corner is pinned to an intersection inside the circle, marked as the start.">
@@ -262,10 +277,11 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 <span class="d">Any intersection within about 3 km can be the start. A sharp corner of the shape, like the bottom tip of this heart, is pinned exactly to it, since corners are what streets blur first. The rest of the shape may stretch beyond the circle.</span>
 </div>
 </div>
-<div class="stats s3">
+<div class="stats">
+<div class="stat"><span class="l">Walking network, Taiwan</span><span class="v">1.34M</span><span class="c">Intersections and 1.72M segments, preprocessed once from OpenStreetMap</span></div>
 <div class="stat"><span class="l">Offline search</span><span class="v">~45 s</span><span class="c">Hard 60 s budget; it moves on with the best so far</span></div>
-<div class="stat"><span class="l">Model calls, free shape</span><span class="v">13</span><span class="c">When the first sketch passes; +4 per extra sketch</span></div>
-<div class="stat"><span class="l">End to end</span><span class="v">1.5–2 min</span><span class="c">Sketch, search, routing and judging, once map data is loaded</span></div>
+<div class="stat"><span class="l">Model calls per run</span><span class="v">17–21</span><span class="c">15, plus 2 for each sketch that reaches the blind check</span></div>
+<div class="stat"><span class="l">End to end</span><span class="v">50–100 s</span><span class="c">10 km tests from Taipei Main Station, real APIs</span></div>
 </div>
 </section>
 
@@ -280,32 +296,31 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 <div class="fit">
 <span class="h">Shape similarity · discrete Fréchet</span>
 <span class="k">Answers</span>
-<p>Does the route trace the dinosaur’s outline in the right order: tail, back, neck, head, legs? Picture walking the outline while a dog walks the route, neither going backwards: how short can the leash be?</p>
+<p>Does the route trace the dog’s outline in the right order: nose, ears, back, tail, legs? Picture walking the outline while a dog walks the route, neither going backwards: how short can the leash be?</p>
 <span class="k">Used for</span>
-<p>Ranking every placement in the search. Computed in milliseconds, no model involved.</p>
-<p class="cost">Distance is in no score. A recognizable 11 km dinosaur beats an unrecognizable one at exactly 10 km; a gap over ±20% is shown as a note.</p>
+<p>Ranking every placement in the search, and picking the final route. Computed in milliseconds against a densified outline of ~160 points, no model involved.</p>
+<p class="cost">Distance is in no score. A recognizable 18 km dog beats an unrecognizable one at exactly 15 km; a gap over ±20% is shown as a note.</p>
 </div>
 <div class="fit dark">
 <span class="h">Recognizability · blind AI judge</span>
 <span class="k">Answers</span>
-<p>Shown only the route and never told the subject, does a vision model say “dinosaur”? It gives its first answer and top 5 guesses.</p>
+<p>Shown only the route and never told the subject, what does a vision model think it is? It lists its top 5 guesses, and a text model checks each against the subject.</p>
 <span class="k">Used for</span>
-<p>Picking among the final 3 routes, and triggering repair when none is recognizable.</p>
-<p class="cost">A judge version only gates after it passes calibration against human labels. Until then its guess is shown to the user, and ranking falls back to Fréchet.</p>
+<p>Gating and ranking the final 3 routes, once this judge version is calibrated against people.</p>
+<p class="cost">Not calibrated yet, so today it decides nothing: the route is picked by Fréchet and the guess stays out of the result page.</p>
 </div>
 </div>
 <div class="takeaway"><strong>The judge is never the search target.</strong> The search optimizes Fréchet only, and the judge sees just the last three routes. That way the search can’t learn to please the judge instead of people.</div>
 <ol class="cal" aria-label="Calibrating the judge">
-<li><b>Human labels</b><span>A person judges each route image (is that a dinosaur?) without seeing the AI’s answer or the sketch</span></li>
+<li><b>Human labels</b><span>A person judges each route image (is that a dog?) without seeing the AI’s answer or the sketch</span></li>
 <li><b>Held-out set</b><span>Split into tuning and validation; validation never touches prompt changes</span></li>
 <li><b>Precision first</b><span>A false pass is the costly error: the user gets a “success” nobody can read</span></li>
 <li><b>Versioned</b><span>Prompt, model, rendering and dataset change together, or it is a new judge</span></li>
 </ol>
-<div class="stats">
-<div class="stat"><span class="l">Python offline tests</span><span class="v">213</span></div>
-<div class="stat"><span class="l">Frontend offline tests</span><span class="v">16</span></div>
-<div class="stat"><span class="l">Blind test, AI vs human</span><span class="v">10 × 3</span><span class="c">Themes × runs</span></div>
-<div class="stat"><span class="l">Architecture decisions</span><span class="v">10</span><span class="c">Recorded as ADRs</span></div>
+<div class="stats s3">
+<div class="stat"><span class="l">Sketches passing a human check</span><span class="v">20/30</span><span class="c">At 10 km (22/30 at 5 km); the SVG approach: 1/30</span></div>
+<div class="stat"><span class="l">Crossings added by routing</span><span class="v">28 → 5</span><span class="c">Rabbit test, after moving to local routing (umbrella: 31 → 5)</span></div>
+<div class="stat"><span class="l">Architecture decisions</span><span class="v">11</span><span class="c">Recorded as ADRs</span></div>
 </div>
 </section>
 
@@ -314,26 +329,56 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 <div class="sec-head">
 <p class="eyebrow">Failure handling</p>
 <h2 id="fail-h">When it can’t, it says so</h2>
-<p class="lede">A route that is declared a success but looks like nothing is worse than no route. When the judge recognizes none of the three, an outer loop repairs the design, cheapest fix first.</p>
-</div>
-<div class="rounds" role="list" aria-label="Repair rounds">
-<div class="round" role="listitem"><span class="k">Round 1</span><span class="t">Normal run</span><span class="d">Design, search, route, judge. Recognizable → done.</span></div>
-<div class="round" role="listitem"><span class="k">Round 2 · rescale</span><span class="t">Enlarge the worst part</span><span class="d">Only the most distorted part, say a tail the streets flattened, grows 1.25× or 1.5×. No new sketch.</span></div>
-<div class="round" role="listitem"><span class="k">Round 3 · redraw</span><span class="t">New sketch</span><span class="d">Same search rules. No widening the search to get lucky.</span></div>
-<div class="round end" role="listitem"><span class="k">Still unclear</span><span class="t">Best route, with a warning</span><span class="d">Shows what the AI saw instead (“a lizard?”) and warns it may not look enough like a dinosaur.</span></div>
+<p class="lede">A route that is declared a success but looks like nothing is worse than no route. Every stage that can’t deliver stops and tells the user why, instead of handing on something worse.</p>
 </div>
 <div class="g2">
-<div class="card"><span class="k">Not drawable</span><span class="t">Scenes, words, two things at once</span><span class="d">One concrete thing per route. “A dinosaur hatching from an egg” gets the reason and a suggested rewrite: describe just the dinosaur.</span></div>
-<div class="card"><span class="k">Design fails</span><span class="t">Three sketches, none pass</span><span class="d">Nothing is routed and no upbeat summary is written. The closest sketch and the reason it failed are shown instead.</span></div>
-<div class="card"><span class="k">Too small for the streets</span><span class="t">An eye smaller than a block</span><span class="d">The dinosaur’s head is enlarged first; if still too small, the detail is dropped and the result says which one, and how long a run would keep it.</span></div>
-<div class="card"><span class="k">Services down</span><span class="t">No map data or routing</span><span class="d">The start area shrinks step by step from 3 km to 0.1 km; Google Routes falls back to OSRM. Each attempt is logged.</span></div>
+<div class="card"><span class="k">Not drawable</span><span class="t">Scenes, words, parts that can’t connect</span><span class="d">One concrete thing per route. “Two dogs playing” gets the reason and a rewrite: describe one dog. A doughnut is refused, since its hole can’t join the ring in one stroke.</span></div>
+<div class="card"><span class="k">Design fails</span><span class="t">Three sketches, none pass</span><span class="d">Nothing is placed or routed, and no upbeat summary is written. The closest sketch and the reason it failed are shown instead.</span></div>
+<div class="card"><span class="k">Too small for the streets</span><span class="t">An eye smaller than a block</span><span class="d">The dog’s head is enlarged 1.25× or 1.5× first; if still too small, the eye is dropped and the result says so, and how long a run would keep it.</span></div>
+<div class="card"><span class="k">Services down</span><span class="t">No map data or routing</span><span class="d">The start area shrinks step by step from 3 km to 0.1 km. Local routing falls back to Google Routes, then OSRM. Each attempt is logged.</span></div>
+</div>
+</section>
+
+<!-- Problems -->
+<section class="sec" aria-labelledby="prob-h">
+<div class="sec-head">
+<p class="eyebrow">What broke</p>
+<h2 id="prob-h">Problems found, fixed, and still open</h2>
+<p class="lede">Most of the architecture above came from something failing in a real run. Three are still open, and they are the next work.</p>
+</div>
+<div class="issues" role="list">
+<div class="issue head" aria-hidden="true"><span>Problem</span><span>What changed</span><span>Status</span></div>
+<div class="issue" role="listitem"><span class="p">SVG outlines written by a language model: 1 in 30 passed a human check</span><span class="f">An image model draws, code extracts the lines; a failed sketch is redrawn, never patched from text feedback. Now 20–22 in 30.</span><span class="pill">Solved</span></div>
+<div class="issue" role="listitem"><span class="p">Unmatched shapes silently became a circle; “a cat” was matched to the heart</span><span class="f">Built-in shapes are matched conservatively on the user’s own words, never on the model’s pick, and there is no default shape.</span><span class="pill">Solved</span></div>
+<div class="issue" role="listitem"><span class="p">Routes crossed themselves where the outline doesn’t</span><span class="f">Final routes on the local network, extra waypoints, designed retraces walked back. A few forks remain on retrace-heavy designs.</span><span class="pill">Solved</span></div>
+<div class="issue" role="listitem"><span class="p">Blind check said “bird” for “little bird”, and the comparer called them different</span><span class="f">Code trims the subject to its core noun before comparing. The comparison prompt stays fixed: a new prompt would be a new judge.</span><span class="pill">Solved</span></div>
+<div class="issue" role="listitem"><span class="p">ADK’s <code>escalate</code> has no scope: an inner loop finishing ended the outer one too</span><span class="f">The core flow now has no <code>LoopAgent</code>. A barrier that forwards copies with escalate cleared is kept for the planned repair loop.</span><span class="pill">Avoided</span></div>
+<div class="issue" role="listitem"><span class="p">Online map data unreliable on the company network: 502s and SSL errors</span><span class="f">Taiwan’s walking network preprocessed locally from one OpenStreetMap extract; failed loads aren’t cached and the start area shrinks.</span><span class="pill">Solved</span></div>
+<div class="issue" role="listitem"><span class="p">The AI’s guesses didn’t match people: of 75 route images, people recognized 9</span><span class="f">The judge is not a gate or a search target until it is calibrated; routes are picked by Fréchet.</span><span class="pill open">Calibrating</span></div>
+<div class="issue" role="listitem"><span class="p">Routes run long: +23% to +64% over the requested distance (this demo: +49%)</span><span class="f">By design, distance isn’t scored. Whether to prefer the closer distance among similar shapes is still undecided.</span><span class="pill open">Open</span></div>
+<div class="issue" role="listitem"><span class="p">Similarity was ≥ 0.917 on all five test subjects, yet the dog and the cat weren’t recognizable</span><span class="f">Route quality is the bottleneck. Next: the repair loop below, judge calibration and more quality gates.</span><span class="pill open">Open</span></div>
+</div>
+</section>
+
+<!-- Next -->
+<section class="sec" aria-labelledby="next-h">
+<div class="sec-head">
+<p class="eyebrow">Next · planned</p>
+<h2 id="next-h">A repair loop, cheapest fix first</h2>
+<p class="lede">Designed but not built yet. Once the judge is calibrated, a route nobody would recognize triggers repair instead of being returned as it is.</p>
+</div>
+<div class="rounds" role="list" aria-label="Planned repair rounds">
+<div class="round" role="listitem"><span class="k">Round 1</span><span class="t">Normal run</span><span class="d">Design, search, route, judge. Recognizable → done.</span></div>
+<div class="round" role="listitem"><span class="k">Round 2 · rescale</span><span class="t">Enlarge the worst part</span><span class="d">Only the most distorted part, say a tail the streets flattened, grows 1.25× or 1.5×. No new sketch.</span></div>
+<div class="round" role="listitem"><span class="k">Round 3 · redraw</span><span class="t">New sketches</span><span class="d">Same search rules. No widening the search to get lucky.</span></div>
+<div class="round end" role="listitem"><span class="k">Still unclear</span><span class="t">Best route, with a warning</span><span class="d">Shows what the AI saw instead (“a fox?”) and warns it may not look enough like a dog.</span></div>
 </div>
 </section>
 
 <section style="border-top:1px solid #E2E8F0;padding-top:24px">
 <dl style="margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;align-items:baseline">
 <dt style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#64748B;padding-top:2px;white-space:nowrap">Built with</dt><dd style="margin:0;font-size:14px;color:#475569;line-height:1.6">Python · Google ADK · LiteLLM · Flask · OpenStreetMap · OSRM · Google Routes · Google Maps · pytest</dd>
-<dt style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#64748B;padding-top:2px;white-space:nowrap">How I built it</dt><dd style="margin:0;font-size:14px;color:#475569;line-height:1.6">Claude Code with Matt Pocock&#39;s skills: spec, vertical slices, TDD, code review. Design trade-offs recorded as ADRs.</dd>
+<dt style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#64748B;padding-top:2px;white-space:nowrap">How I built it</dt><dd style="margin:0;font-size:14px;color:#475569;line-height:1.6">Claude Code with Matt Pocock&#39;s skills: spec, vertical slices, TDD, code review. Offline tests with fake models, maps and routers, then end-to-end acceptance on real APIs. Design trade-offs recorded as ADRs.</dd>
 </dl>
 </section>
 
