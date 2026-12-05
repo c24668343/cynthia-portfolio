@@ -32,7 +32,7 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 
 /* demo player */
 .player{background:#0F172A;border-radius:18px;padding:10px;box-shadow:0 20px 40px -24px rgba(15,23,42,.45)}
-.player video{display:block;width:100%;height:auto;aspect-ratio:1440/762;border-radius:10px;background:#0F172A}
+.player video{display:block;width:100%;height:auto;aspect-ratio:1440/758;border-radius:10px;background:#0F172A}
 .steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
 .step{min-height:64px;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid #E2E8F0;background:#FFFFFF;color:#334155;display:flex;flex-direction:column;gap:3px}
 .step .k{font-size:11px;font-weight:700;color:#64748B;font-variant-numeric:tabular-nums}.step .t{font-size:13px;font-weight:600;line-height:1.3}
@@ -159,10 +159,10 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 <div class="sec-head">
 <p class="eyebrow">Demo</p>
 <h2 id="demo-h">From one sentence to a runnable route</h2>
-<p class="lede">The request: a 10 km dinosaur-shaped loop around Taipei Main Station.</p>
+<p class="lede">The request: a 15 km dog-shaped loop starting from Chicago.</p>
 </div>
 <div class="player">
-<video id="demo-video" controls muted playsinline preload="metadata" poster="assets/rundoodle/demo-poster.jpg" aria-label="Screen recording of RunDoodle: a route request is typed, the agents check off each stage, the dinosaur route appears on a Taipei map with its score and GPX export, then saved routes in Chicago and Taipei are reopened">
+<video id="demo-video" controls muted playsinline preload="metadata" poster="assets/rundoodle/demo-poster.jpg" aria-label="Screen recording of RunDoodle: a route request is submitted, the agents check off each stage (sped up 10×), the dog route appears on a Chicago map with its scores and GPX export, then saved routes are browsed and a bear route in Tokyo and a sitting-dog route in Chicago are reopened">
 <source src="assets/rundoodle/demo.mp4" type="video/mp4">
 </video>
 </div>
@@ -341,7 +341,7 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 
 <script>
 (function(){
-  var steps=[[0,'Request'],[6,'Agents at work'],[16,'Route on the map'],[18,'GPX export'],[22,'Saved routes'],[28,'Reopen: Chicago'],[42,'Reopen: heart']];
+  var steps=[[0,'Request'],[2,'Agents at work · 10×'],[13,'Route on the map'],[23,'GPX export'],[28,'Saved routes'],[31,'Reopen: Tokyo bear'],[45,'Reopen: Chicago dog']];
   var video=document.getElementById('demo-video'), el=document.getElementById('steps');
   if(!video||!el){return;}
   function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
