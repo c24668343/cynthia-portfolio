@@ -236,12 +236,12 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 <div class="sec-head">
 <p class="eyebrow">Placement search</p>
 <h2 id="search-h">Try thousands offline, pay for three</h2>
-<p class="lede">Where the dinosaur sits, how it is turned and how big it is decides whether the streets keep it looking like a dinosaur. Each layer is cheaper than the next, so the slow, paid step only sees the best few.</p>
+<p class="lede">Where the shape sits, how it is turned and how big it is decides whether the streets keep it recognizable. Each layer is cheaper than the next, so the slow, paid step only sees the best few.</p>
 </div>
 <div class="search">
 <div class="funnel">
 <div class="tier" style="--w:100%"><span class="v">~60,000</span><span class="t">Candidate placements</span><span class="d">400 start intersections × 6 sharpest corners × 5 rotations × 5 sizes</span></div>
-<div class="tier" style="--w:90%"><span class="v">2,000</span><span class="t">Kept by a KD-tree pre-screen</span><span class="d">Mean distance from control points to the nearest street node. Drops dinosaurs that would sit over a river or park in ~1 s.</span></div>
+<div class="tier" style="--w:90%"><span class="v">2,000</span><span class="t">Kept by a KD-tree pre-screen</span><span class="d">Mean distance from control points to the nearest street node. Drops shapes that would sit over a river or park in ~1 s.</span></div>
 <div class="tier" style="--w:80%"><span class="v">1–2k</span><span class="t">Routed offline</span><span class="d">Shortest paths on the loaded network, ~35 ms each, scored by Fréchet similarity</span></div>
 <div class="tier" style="--w:70%"><span class="v">~200</span><span class="t">Refined around the top 5</span><span class="d">Nearby intersections, neighbouring rotations and sizes</span></div>
 <div class="tier hi" style="--w:60%"><span class="v">3</span><span class="t">Sent to Google Routes</span><span class="d">Different start points. Split into 25-waypoint requests; OSRM if Google fails.</span></div>
