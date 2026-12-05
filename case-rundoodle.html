@@ -177,7 +177,7 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 <p class="lede">Models do what only they can: read the request, draw a sketch, look at a picture and say what it is. Everything with a threshold (whether a design passes, which placement wins, when a loop stops) is plain Python, so a model can never talk its way past a gate.</p>
 </div>
 
-<div class="arch" role="img" aria-label="Architecture: a Flask API runs an ADK SequentialAgent pipeline. Stage one parses intent and checks whether the subject can be drawn; stage two geocodes the place and cuts a walking network from a local Taiwan map. Stage three is a design loop of up to three sketches: generate line art, extract lines, label parts, join into one stroke, fit to street scale and run a blind check. Stage four searches placements offline, stage five routes the top three through Google Routes with OSRM as fallback, stage six judges shape similarity and recognizability, and a summary agent writes the result.">
+<div class="arch" role="img" aria-label="Architecture: a Flask API runs an ADK SequentialAgent pipeline. Stage one parses intent and checks whether the subject can be drawn; stage two geocodes the place and cuts a walking network from OpenStreetMap data. Stage three is a design loop of up to three sketches: generate line art, extract lines, label parts, join into one stroke, fit to street scale and run a blind check. Stage four searches placements offline, stage five routes the top three through Google Routes with OSRM as fallback, stage six judges shape similarity and recognizability, and a summary agent writes the result.">
 <div class="arch-row">
 <div class="node ext" style="flex:0 1 190px"><b>Runner</b><span>Types one sentence, gets a map and GPX</span></div>
 <div class="node"><b>Flask API</b><span>Map preview · GPX export · saved routes</span></div>
@@ -196,7 +196,7 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 </div>
 <div class="zone" style="flex:0 1 280px">
 <p class="zl">② Street network</p>
-<div class="node"><b>Local walking network</b><span>All of Taiwan from OpenStreetMap, 1.34 M intersections</span></div>
+<div class="node"><b>Walking network</b><span>OpenStreetMap data, cut to the area around you</span></div>
 </div>
 </div>
 <div class="link">built-in shapes with a ready-made outline skip straight to placement</div>
@@ -215,7 +215,7 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 </div>
 <div class="link">one closed outline, ≤ 100 control points</div>
 <div class="arch-row">
-<div class="node"><span class="badge">3</span><b>④ Placement search</b><span>~60,000 tries on the local network, no API calls</span></div>
+<div class="node"><span class="badge">3</span><b>④ Placement search</b><span>~60,000 tries on the loaded network, no API calls</span></div>
 <div class="node ext"><b>⑤ Routing</b><span>Top 3 via Google Routes → OSRM fallback, dead-end spurs removed</span></div>
 <div class="node model"><span class="badge">2</span><b>⑥ Route judge</b><span>Fréchet similarity + blind recognition, picked by rule</span></div>
 <div class="node model" style="flex:0 1 160px"><b>Summary</b><span>2–4 sentences, honest on failure</span></div>
@@ -242,7 +242,7 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 <div class="funnel">
 <div class="tier" style="--w:100%"><span class="v">~60,000</span><span class="t">Candidate placements</span><span class="d">400 start intersections × 6 sharpest corners × 5 rotations × 5 sizes</span></div>
 <div class="tier" style="--w:90%"><span class="v">2,000</span><span class="t">Kept by a KD-tree pre-screen</span><span class="d">Mean distance from control points to the nearest street node. Drops dinosaurs that would sit over a river or park in ~1 s.</span></div>
-<div class="tier" style="--w:80%"><span class="v">1–2k</span><span class="t">Routed offline</span><span class="d">Shortest paths on the local network, ~35 ms each, scored by Fréchet similarity</span></div>
+<div class="tier" style="--w:80%"><span class="v">1–2k</span><span class="t">Routed offline</span><span class="d">Shortest paths on the loaded network, ~35 ms each, scored by Fréchet similarity</span></div>
 <div class="tier" style="--w:70%"><span class="v">~200</span><span class="t">Refined around the top 5</span><span class="d">Nearby intersections, neighbouring rotations and sizes</span></div>
 <div class="tier hi" style="--w:60%"><span class="v">3</span><span class="t">Sent to Google Routes</span><span class="d">Different start points. Split into 25-waypoint requests; OSRM if Google fails.</span></div>
 </div>
@@ -265,7 +265,7 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 <div class="stats s3">
 <div class="stat"><span class="l">Offline search</span><span class="v">~45 s</span><span class="c">Hard 60 s budget; it moves on with the best so far</span></div>
 <div class="stat"><span class="l">Model calls, free shape</span><span class="v">13</span><span class="c">When the first sketch passes; +4 per extra sketch</span></div>
-<div class="stat"><span class="l">End to end</span><span class="v">1.5–2 min</span><span class="c">Sketch, search, routing and judging</span></div>
+<div class="stat"><span class="l">End to end</span><span class="v">1.5–2 min</span><span class="c">Sketch, search, routing and judging, once map data is loaded</span></div>
 </div>
 </section>
 
