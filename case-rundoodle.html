@@ -87,10 +87,19 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 
 
 
+/* placement funnel */
+.funnel{display:flex;flex-direction:column;gap:8px;align-items:center}
+.tier{width:var(--w);box-sizing:border-box;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;padding:12px 20px;display:flex;align-items:baseline;gap:18px}
+.tier .v{flex:0 0 92px;font-size:22px;font-weight:700;letter-spacing:-.02em;color:#0F766E;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tier .t{font-size:14px;color:#334155;line-height:1.5}
+.tier.hi{background:#0F172A;border-color:#0F172A}.tier.hi .v{color:#5EEAD4}.tier.hi .t{color:#E2E8F0}
+.funnel-note{font-size:13px;color:#64748B;text-align:center}
+
 @media (max-width:860px){
   .steps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
   .step{flex:0 0 132px;scroll-snap-align:start}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tier{width:100%!important}
   .stats.s3{grid-template-columns:1fr}
   .stat:nth-child(3){border-left:0;padding-left:0}
   .stat:nth-child(n+3){border-top:1px solid #E2E8F0}
@@ -203,11 +212,27 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 <div class="num-card"><span class="n">4</span><span class="t">ADK’s escalate has no scope</span><span class="d">An inner loop finishing also ended the outer one. The core pipeline now has no <code>LoopAgent</code>; for the planned repair loop, a barrier forwards copies of events with escalate cleared, so only the route judge can end it.</span></div>
 </div>
 
-<div class="stats">
-<div class="stat"><span class="l">Placements tried offline</span><span class="v">~60k</span><span class="c">Per run, before any routing call</span></div>
+<div class="stats s3">
 <div class="stat"><span class="l">Model calls per run</span><span class="v">17–21</span><span class="c">Depends on how many sketches reach the blind check</span></div>
 <div class="stat"><span class="l">End to end</span><span class="v">50–100 s</span><span class="c">10 km tests, real APIs</span></div>
 <div class="stat"><span class="l">Architecture decisions</span><span class="v">11</span><span class="c">Recorded as ADRs</span></div>
+</div>
+</section>
+
+<!-- Placement search -->
+<section class="sec" aria-labelledby="search-h">
+<div class="sec-head">
+<p class="eyebrow">Placement search</p>
+<h2 id="search-h">Try 60,000 placements, keep three</h2>
+<p class="lede">Your location is a start area of about 3 km, not the centre: a sharp corner of the shape is pinned to an intersection inside it. Each layer is cheaper than the next, so only the best few reach real routing.</p>
+</div>
+<div class="funnel">
+<div class="tier" style="--w:100%"><span class="v">~60,000</span><span class="t">Candidates: 400 start intersections × 6 corners × 5 rotations × 5 sizes</span></div>
+<div class="tier" style="--w:92%"><span class="v">2,000</span><span class="t">Kept by a KD-tree pre-screen in ~1 s</span></div>
+<div class="tier" style="--w:84%"><span class="v">1–2k</span><span class="t">Routed offline and scored by shape similarity</span></div>
+<div class="tier" style="--w:76%"><span class="v">~200</span><span class="t">Refined around the top 5</span></div>
+<div class="tier hi" style="--w:68%"><span class="v">3</span><span class="t">Final routes, each from a different start point</span></div>
+<p class="funnel-note">About 45 s offline, with a hard 60 s budget.</p>
 </div>
 </section>
 
