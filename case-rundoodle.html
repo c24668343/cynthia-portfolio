@@ -70,6 +70,10 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 .legend .l-ext::before{background:#F1F5F9;border-color:#F1F5F9}
 .num-card{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
 .num-card .n{width:26px;height:26px;border-radius:50%;background:#0F766E;color:#FFFFFF;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px}
+.why div{border-left:3px solid #0F766E;padding:2px 0 2px 18px;display:flex;flex-direction:column;gap:6px}
+.why .t{font-size:16px;font-weight:600}.why .d{font-size:14px;color:#475569;line-height:1.65}
+@media (max-width:760px){.why{grid-template-columns:1fr}}
 .num-card .t{font-size:16px;font-weight:600}.num-card .d{font-size:14px;color:#475569;line-height:1.65}
 
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #E2E8F0;border-bottom:1px solid #E2E8F0}
@@ -171,6 +175,10 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 <h2 id="arch-h">Models propose, code decides</h2>
 <p class="lede">An ADK <code>SequentialAgent</code> runs each stage over shared session state. Models only read the request, draw a sketch and say what a picture looks like. Every pass/fail and every pick is plain Python, so a model can never talk its way past a gate.</p>
 </div>
+<div class="why">
+<div><span class="t">Why ADK: every step leaves a trace</span><span class="d">Each stage writes its results to ADK’s session state as <code>state_delta</code> events, and a failed run records where it stopped before exiting. So every request, success or failure, can be traced step by step.</span></div>
+<div><span class="t">Why a straight line, not a loop</span><span class="d">A loop needs a judge that can say “good enough, stop,” and our AI evaluator isn’t reliable yet. So each step runs once, code decides every gate, and instead of redrawing we draw three sketches up front and keep the best.</span></div>
+</div>
 
 <div class="arch" role="img" aria-label="Architecture: a Flask API runs an ADK SequentialAgent pipeline. Stage one parses and reviews the request and checks whether the subject can be drawn as one stroke; stage two loads a walking network. Stage three draws three sketches in parallel, turns each into a one-stroke outline, blind-checks it and keeps the one that fits the streets best. Stage four searches placements offline, stage five routes the top three, stage six has a model guess what each route looks like (logged only) while code picks the route by shape similarity, and a summary agent writes the result.">
 <div class="arch-row">
@@ -219,8 +227,6 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 <div class="g2">
 <div class="num-card"><span class="n">1</span><span class="t">Gates are code, not prompts</span><span class="d">Judges are custom <code>BaseAgent</code>s, not <code>LlmAgent</code>s. The model only reports what it sees; Python applies the thresholds and decides. Coordinates come from code.</span></div>
 <div class="num-card"><span class="n">2</span><span class="t">Three sketches, keep the one streets can carry</span><span class="d">A sketch can pass the blind check and still fit the streets badly. Three are drawn in parallel and test-fitted on the street network; the best fit goes on.</span></div>
-<div class="num-card"><span class="n">3</span><span class="t">State and outputs the harness can trust</span><span class="d">State goes through <code>state_delta</code> events, small values only. Model replies are JSON with a parsing fallback; every failure stops with a readable reason.</span></div>
-<div class="num-card"><span class="n">4</span><span class="t">Why a straight line, not a retry loop</span><span class="d">A <code>SequentialAgent</code> keeps every run on one traceable path. Retries became three parallel sketches, because in ADK an inner loop ending also ends the outer one.</span></div>
 </div>
 </section>
 
