@@ -177,7 +177,7 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 </div>
 <div class="why">
 <div><span class="t">Why ADK: every step leaves a trace</span><span class="d">Each stage writes its results to ADK’s session state as <code>state_delta</code> events, and a failed run records where it stopped before exiting. So every request, success or failure, can be traced step by step.</span></div>
-<div><span class="t">Why a straight line, not a loop</span><span class="d">A loop needs a judge that can say “good enough, stop,” and our AI evaluator isn’t reliable yet. So each step runs once, code decides every gate, and instead of redrawing we draw three sketches up front and keep the best.</span></div>
+<div><span class="t">Why a straight line, not a loop</span><span class="d">A loop only refines its first sketch, so it gets stuck in a local optimum. Drawing three sketches up front and keeping the one that fits the streets best explores far more shapes.</span></div>
 </div>
 
 <div class="arch" role="img" aria-label="Architecture: a Flask API runs an ADK SequentialAgent pipeline. Stage one parses and reviews the request and checks whether the subject can be drawn as one stroke; stage two loads a walking network. Stage three draws three sketches in parallel, turns each into a one-stroke outline, blind-checks it and keeps the one that fits the streets best. Stage four searches placements offline, stage five routes the top three, stage six has a model guess what each route looks like (logged only) while code picks the route by shape similarity, and a summary agent writes the result.">
