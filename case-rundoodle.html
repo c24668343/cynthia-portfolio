@@ -47,6 +47,12 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 .node.ext{background:#F1F5F9;border-color:transparent}
 .node.model{border-color:#99F6E4;background:#F0FDFA}
 .node.sm{flex:1 1 120px;padding:10px 12px}
+.node.split{padding:0;gap:0}
+.node.split>.hd{padding:12px 14px 8px}
+.node.split .part{padding:8px 14px 10px;display:flex;flex-direction:column;gap:2px;border-top:1px solid #E2E8F0}
+.node.split .part b{font-size:12.5px;font-weight:600}
+.node.split .part.ai{background:#F0FDFA;border-top-color:#99F6E4}
+.node.split .part:last-child{border-radius:0 0 11px 11px}
 .zone{flex:1 1 300px;border:1.5px dashed #CBD5E1;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;position:relative}
 .zone>.zl{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#64748B}
 .zone.loop{border-color:#0F766E}
@@ -166,7 +172,7 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 <p class="lede">An ADK <code>SequentialAgent</code> runs each stage over shared session state. Models only read the request, draw a sketch and say what a picture looks like. Every pass/fail and every pick is plain Python, so a model can never talk its way past a gate.</p>
 </div>
 
-<div class="arch" role="img" aria-label="Architecture: a Flask API runs an ADK SequentialAgent pipeline. Stage one parses and reviews the request and checks whether the subject can be drawn as one stroke; stage two loads a walking network. Stage three draws three sketches in parallel, turns each into a one-stroke outline, blind-checks it and keeps the one that fits the streets best. Stage four searches placements offline, stage five routes the top three, stage six picks a route by shape similarity, and a summary agent writes the result.">
+<div class="arch" role="img" aria-label="Architecture: a Flask API runs an ADK SequentialAgent pipeline. Stage one parses and reviews the request and checks whether the subject can be drawn as one stroke; stage two loads a walking network. Stage three draws three sketches in parallel, turns each into a one-stroke outline, blind-checks it and keeps the one that fits the streets best. Stage four searches placements offline, stage five routes the top three, stage six has a model guess what each route looks like (logged only) while code picks the route by shape similarity, and a summary agent writes the result.">
 <div class="arch-row">
 <div class="node ext" style="flex:0 1 190px"><b>Runner</b><span>Types one sentence, gets a map and GPX</span></div>
 <div class="node"><b>Flask API</b><span>Map preview · GPX export · saved routes</span></div>
@@ -204,7 +210,7 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 <div class="arch-row">
 <div class="node"><b>④ Placement search</b><span>~60,000 tries on the local network, no API calls</span></div>
 <div class="node"><b>⑤ Routing</b><span>Top 3 on the same network; Google Routes → OSRM as fallback</span></div>
-<div class="node model"><span class="badge">1</span><b>⑥ Route judge</b><span>Picks by shape similarity, in code</span></div>
+<div class="node split"><span class="badge">1</span><b class="hd">⑥ Route judge</b><div class="part ai"><b>AI guess · logged only</b><span>What each route looks like</span></div><div class="part"><b>Pick · in code</b><span>Highest shape similarity wins</span></div></div>
 <div class="node model" style="flex:0 1 160px"><b>Summary</b><span>2–4 sentences, honest on failure</span></div>
 </div>
 <div class="legend"><span class="l-model">Calls a model</span><span>Pure Python, no model</span><span class="l-ext">External service or user</span></div>
