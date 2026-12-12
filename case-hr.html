@@ -235,7 +235,7 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 <div class="node"><b>SQL Server · file storage</b><span>Cases, evidence and PDFs, intranet only</span></div>
 <div class="node"><b>SSO · HR data API</b><span>No separate accounts or passwords</span></div>
 <div class="node"><b>Mail relay</b><span>All notices sent from inside</span></div>
-<div class="node"><b>LLM gateway</b><span>Company-approved multimodal model</span></div>
+<div class="node"><b>LLM gateway</b><span>Company-approved LLM service</span></div>
 </div>
 </div>
 
@@ -249,7 +249,7 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 
 <section style="border-top:1px solid #E2E8F0;padding-top:24px">
 <dl style="margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;align-items:baseline">
-<dt style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#64748B;padding-top:2px;white-space:nowrap">Built with</dt><dd style="margin:0;font-size:14px;color:#475569;line-height:1.6">Python · Flask · SQL Server · Jinja2 · PyMuPDF · APScheduler · OIDC SSO · multimodal LLM</dd>
+<dt style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#64748B;padding-top:2px;white-space:nowrap">Built with</dt><dd style="margin:0;font-size:14px;color:#475569;line-height:1.6">Python · Flask · SQL Server · Jinja2 · PyMuPDF4LLM · APScheduler · OIDC SSO · LLM</dd>
 <dt style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#64748B;padding-top:2px;white-space:nowrap">How I built it</dt><dd style="margin:0;font-size:14px;color:#475569;line-height:1.6">Requirements with HR through /grill-with-docs, specs with /to-spec, then vertical slices with /tdd and /code-review.</dd>
 </dl>
 </section>
@@ -281,7 +281,7 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
              'Interview times and places are recorded and the interview record is pre-filled. Signed copies and the investigation report are uploaded and filed with the case.']},
     {short:'Decision letter',sec:74,title:'The LLM drafts the decision letter; HR checks it before sending',
      gain:'The model takes over the reading and drafting. HR stays responsible for what is sent.',
-     points:['The LLM reads the signed minutes and resolution and drafts the letter’s three text fields in about 20 seconds.',
+     points:['PyMuPDF4LLM converts the signed minutes and resolution to text, and the LLM drafts the letter’s three text fields from it.',
              'HR checks each field and can edit it directly.',
              'HR previews the emails to both parties and sends them. The system records when they were notified and starts the 30-day appeal window.']},
     {short:'Closure',sec:62,title:'Both parties respond, and the case closes itself',
