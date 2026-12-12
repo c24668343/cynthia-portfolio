@@ -18,5 +18,4 @@ files/              résumé and project reports (student IDs removed)
 
 ## Before you publish
 
-- Résumé PDF (exported from Canva) at `files/resume.pdf`: page 1 Traditional Chinese, page 2 English.
 - To add GitHub / LinkedIn links, edit the contact row in the hero section of `index.html`.
