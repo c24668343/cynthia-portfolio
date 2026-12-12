@@ -219,7 +219,7 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 <div class="node"><b>④ Placement search</b><span>~60,000 tries on the local network, no API calls</span></div>
 <div class="node"><b>⑤ Routing</b><span>Top 3 on the same network; Google Routes → OSRM as fallback</span></div>
 <div class="node split"><span class="badge">1</span><b class="hd">⑥ Route judge</b><div class="part ai"><b>AI guess · logged only</b><span>What each route looks like</span></div><div class="part"><b>Pick · in code</b><span>Highest shape similarity wins</span></div></div>
-<div class="node model" style="flex:0 1 160px"><b>Summary</b><span>2–4 sentences, honest on failure</span></div>
+<div class="node model" style="flex:0 1 160px"><b>Summary</b><span>2–4 sentences, honest about gaps</span></div>
 </div>
 <div class="legend"><span class="l-model">Calls a model</span><span>Pure Python, no model</span><span class="l-ext">External service or user</span></div>
 </div>
@@ -259,7 +259,7 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 <text x="157" y="160" font-size="11" fill="#0F766E" font-weight="700" font-family="Inter,sans-serif">start</text>
 </svg>
 <span class="t">Your location is a start area, not the centre</span>
-<span class="d">Any intersection within about 3 km can be the start. A sharp corner of the shape is pinned exactly to it, since corners are what streets blur first.</span>
+<span class="d">Intersections sampled across a ~3 km radius. A sharp corner of the shape is pinned exactly to one, since corners are what streets blur first.</span>
 </div>
 </div>
 </section>
