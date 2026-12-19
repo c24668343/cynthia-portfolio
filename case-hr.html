@@ -151,7 +151,6 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 </div>
 <button type="button" class="next" id="next"></button>
 </div>
-<article class="info" id="info" aria-live="polite"></article>
 </section>
 
 <!-- Deadlines -->
@@ -251,39 +250,15 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 <script>
 (function(){
   var chapters=[
-    {short:'Complaint',sec:77,title:'Online complaint submission and tracking',
-     gain:'Online forms and progress tracking reduce reliance on paper forms and manual follow-ups.',
-     points:['Select self-filing and enter details about yourself, the respondent, and the incident.',
-             'Describe evidence across six categories, upload screenshots, and add witnesses where applicable.',
-             'After submission, "My cases" displays a seven-stage progress bar and explains the current stage.']},
-    {short:'Intake',sec:61,title:'HR intake and investigator assignment',
-     gain:'Centralized intake, assignment, and deadline tracking reduce repeated data entry.',
-     points:['The intake contact receives an email to review the new complaint.',
-             'Accepted cases are assigned to an investigator. If not accepted, the reason is recorded in the document editor.',
-             'Both parties are notified whether the complaint has been accepted.']},
-    {short:'Deadlines',sec:25,title:'Deadline flags and overdue reminders',
-     gain:'Automated reminders reduce reliance on manual deadline tracking.',
-     points:['Cases carry an On track, Attention, Urgent, or Overdue flag.',
-             'Filter cases by stage, investigator, and deadline status.',
-             'The system sends daily reminders to the investigator; a sample appears below.']},
-    {short:'Investigation',sec:98,title:'Investigation and review',
-     gain:'Investigation records include documents and timestamps.',
-     points:['Investigators see only the cases assigned to them.',
-             'When mediation fails and an investigation panel is formed, the system notifies the external law firm.',
-             'Record interview times and locations, prefill the interview record, and file signed copies and the investigation report with the case.']},
-    {short:'Decision letter',sec:74,title:'LLM-assisted decision letter, reviewed by HR',
-     gain:'The LLM extracts the review outcome and drafts text; HR reviews and edits the letter before sending.',
-     points:['PyMuPDF4LLM converts signed minutes and the resolution document to text for drafting the letter’s three fields.',
-             'HR reviews and edits each field.',
-             'HR previews and sends notices to both parties. The system records notification dates and starts the 30-day appeal window.']},
-    {short:'Closure',sec:62,title:'Rule-based closure after required steps',
-     gain:'The system closes the case once required responses, notices, and government filing are complete and no appeal is pending.',
-     points:['The complainant reviews the outcome and appeal deadline, then chooses to accept without appeal.',
-             'The respondent signs in separately, views the relevant case details, and submits a response.',
-             'Both parties are notified when the case closes automatically.']}
+    {short:'Complaint',sec:77},
+    {short:'Intake',sec:61},
+    {short:'Deadlines',sec:25},
+    {short:'Investigation',sec:98},
+    {short:'Decision letter',sec:74},
+    {short:'Closure',sec:62}
   ];
   var video=document.getElementById('video'), stepsEl=document.getElementById('steps'),
-      info=document.getElementById('info'), next=document.getElementById('next');
+      next=document.getElementById('next');
   var current=-1, rate=1, buttons=[];
   function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
   function el(tag,text,cls){var e=document.createElement(tag);if(text){e.textContent=text;}if(cls){e.className=cls;}return e;}
@@ -305,14 +280,6 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
       current=i;
     }
     buttons.forEach(function(b,k){var on=k===i;b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',String(on));});
-    info.replaceChildren();
-    var l=el('div',null,'l'), r=el('div',null,'r');
-    l.appendChild(el('span','Chapter '+(i+1)+' of 6','k'));
-    l.appendChild(el('h3',c.title));
-    l.appendChild(el('p',c.gain,'gain'));
-    if(c.note){l.appendChild(el('p',c.note,'note'));}
-    var ul=el('ul');c.points.forEach(function(p){ul.appendChild(el('li',p));});r.appendChild(ul);
-    info.appendChild(l);info.appendChild(r);
     next.classList.remove('ready');
     if(i<chapters.length-1){next.hidden=false;next.textContent='Next: '+chapters[i+1].short+' →';}
     else{next.hidden=true;}
