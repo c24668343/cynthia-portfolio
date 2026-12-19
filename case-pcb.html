@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>PCB Placement Multi-Agent POC · Cynthia Pan</title>
+<title>PCB Placement AI: Multi-Agent Proof of Concept · Cynthia Pan</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F766E'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
@@ -128,10 +128,10 @@ ul.plain li+li{margin-top:4px}
 <a href="index.html#work" style="font-size:14px;font-weight:600">← All work</a>
 <div style="display:flex;gap:8px;flex-wrap:wrap">
 <span class="tag on">Claude Agent SDK</span>
-<span class="tag">LITEON · with the R&amp;D department · 2026</span>
+<span class="tag">LITEON · PCB AI adoption initiative · 2026</span>
 </div>
-<h1 style="font-size:48px;line-height:1.08;font-weight:700;letter-spacing:-0.03em">PCB Placement Multi-Agent POC</h1>
-<p style="font-size:19px;line-height:1.6;color:#334155">Can agents take on part of an engineering design flow? This POC tests it on one step: placing components on a KiCad board, from schematic and confirmed requirements to checked, delivered files.</p>
+<h1 style="font-size:48px;line-height:1.08;font-weight:700;letter-spacing:-0.03em">PCB Placement AI: Multi-Agent Proof of Concept</h1>
+<p style="font-size:19px;line-height:1.6;color:#334155">I developed an initial multi-agent PoC to demonstrate PCB placement and support cross-department alignment on AI adoption. Four agents handle requirements, placement, review, and acceptance, with code-enforced delivery checks.</p>
 </div>
 
 <!-- Demo -->
@@ -158,8 +158,8 @@ ul.plain li+li{margin-top:4px}
 <section class="sec" aria-labelledby="arch-h">
 <div class="sec-head">
 <p class="eyebrow">Architecture</p>
-<h2 id="arch-h">Four agents, and code that keeps them in bounds</h2>
-<p class="lede">A lead agent talks with the engineer and hands out work. The rules that matter are not in any prompt: Python hooks check every tool call, so an agent cannot step outside its role even if it tries.</p>
+<h2 id="arch-h">Four agents with code-enforced permissions</h2>
+<p class="lede">The lead clarifies requirements; placement modifies the board; design review and acceptance assess the results. Python hooks enforce tool permissions, write scopes, and delivery conditions.</p>
 </div>
 
 <div class="arch" role="img" aria-label="Architecture: the engineer uses a local web app; a runner built on the Claude Agent SDK hosts a lead session with lead, placement and DFM agents, plus an independent acceptance agent; Python hooks check every tool call before it reaches KiCad, the PCB MCP server or the job workspace.">
@@ -176,13 +176,13 @@ ul.plain li+li{margin-top:4px}
 <div class="node agent"><b>Lead · Opus</b><span>Clarifies requirements, assigns work, decides on review feedback</span></div>
 <div class="arch-row">
 <div class="node writer"><span class="badge">1</span><b>Placement · Opus</b><span>The only agent that can change the board</span></div>
-<div class="node agent"><b>DFM · Sonnet</b><span>Manufacturability review · read-only</span></div>
+<div class="node agent"><b>DFM · Sonnet</b><span>Design for manufacturability · read-only</span></div>
 </div>
 </div>
 <div class="zone iso">
 <span class="badge">3</span>
 <p class="zl">Independent acceptance</p>
-<div class="node agent"><b>Acceptance · Sonnet</b><span>Read-only. Gets input assembled by code, never placement's own account</span></div>
+<div class="node agent"><b>Acceptance · Sonnet</b><span>Read-only · code-assembled inputs, no placement report</span></div>
 </div>
 </div>
 <div class="link">every tool call passes through</div>
@@ -194,15 +194,15 @@ ul.plain li+li{margin-top:4px}
 <div class="link">only then reaches</div>
 <div class="arch-row">
 <div class="node"><b>KiCad CLI</b><span>Board edits, design-rule checks, previews</span></div>
-<div class="node"><b>PCB MCP server</b><span>Schematic-to-layout tools</span></div>
+<div class="node"><b>PCB MCP server</b><span>Model Context Protocol · schematic-to-layout tools</span></div>
 <div class="node"><b>Job workspace</b><span>Inputs, board versions, decisions, logs</span></div>
 </div>
 </div>
 
 <div class="g3">
-<div class="num-card"><span class="n">1</span><span class="t">One writer</span><span class="d">Each agent has its own tool allowlist. Only placement can modify the board; DFM and acceptance can look but not touch.</span></div>
-<div class="num-card"><span class="n">2</span><span class="t">Gates in code, not prompts</span><span class="d">Delivery needs a passed acceptance and the engineer's approval. If the board changes after approval, the approval is void. Three failures in a row stop the job.</span></div>
-<div class="num-card"><span class="n">3</span><span class="t">Independent acceptance</span><span class="d">Its input is assembled by code from the engineer's original files. It never sees placement's report, and the lead can't edit what it receives.</span></div>
+<div class="num-card"><span class="n">1</span><span class="t">One board-editing agent</span><span class="d">Tool allowlists restrict board edits to placement. DFM and acceptance have read-only access.</span></div>
+<div class="num-card"><span class="n">2</span><span class="t">Code-enforced delivery checks</span><span class="d">Delivery requires successful acceptance checks and engineer approval. Board changes invalidate approval; three consecutive failures stop the job.</span></div>
+<div class="num-card"><span class="n">3</span><span class="t">Independent acceptance</span><span class="d">Code assembles inputs from the engineer’s original files. Acceptance receives no placement report; the lead cannot modify its inputs.</span></div>
 </div>
 </section>
 
@@ -210,13 +210,13 @@ ul.plain li+li{margin-top:4px}
 <section class="sec" aria-labelledby="ver-h">
 <div class="sec-head">
 <p class="eyebrow">Verification</p>
-<h2 id="ver-h">Don&#39;t take the model&#39;s word for it</h2>
-<p class="lede">An agent saying “done” is not evidence. Every output is checked by code before it can be delivered.</p>
+<h2 id="ver-h">Verification against defined placement requirements</h2>
+<p class="lede">Checks cover schematic consistency, DRC, and specified placement requirements—not overall PCB quality or production readiness.</p>
 </div>
 <div class="g3">
-<div class="card"><span class="t">Schematic–PCB consistency</span><span class="d">Parts, pins and nets still match the schematic.</span></div>
-<div class="card"><span class="t">Design-rule check (DRC)</span><span class="d">KiCad passes the board with 0 errors and 0 warnings.</span></div>
-<div class="card"><span class="t">Requirements met</span><span class="d">Board size, part spacing, keep-out zones, thermal and test-point requirements are all satisfied.</span></div>
+<div class="card"><span class="t">Schematic–PCB consistency</span><span class="d">Components, pins, and nets match the schematic.</span></div>
+<div class="card"><span class="t">Design Rule Checks (DRC)</span><span class="d">KiCad’s DRC reports zero errors and zero warnings for both demonstrated layouts.</span></div>
+<div class="card"><span class="t">Specified placement requirements</span><span class="d">Checks board dimensions, component spacing, keep-out zones, and other defined placement constraints.</span></div>
 </div>
 <div class="g2" style="align-items:start">
 <div class="board">
@@ -227,7 +227,7 @@ ul.plain li+li{margin-top:4px}
 <div><dt>Board</dt><dd>38.1 × 25.25 mm</dd></div>
 <div><dt>Parts</dt><dd>14</dd></div>
 <div><dt>Design-rule check</dt><dd>0 errors · 0 warnings</dd></div>
-<div><dt>Acceptance</dt><dd>Passed · 15 / 15</dd></div>
+<div><dt>Acceptance</dt><dd>15 / 15 checks passed</dd></div>
 </dl>
 </div>
 </div>
@@ -239,7 +239,7 @@ ul.plain li+li{margin-top:4px}
 <div><dt>Board</dt><dd>18.45 × 8.5 mm</dd></div>
 <div><dt>Parts</dt><dd>4</dd></div>
 <div><dt>Design-rule check</dt><dd>0 errors · 0 warnings</dd></div>
-<div><dt>Acceptance</dt><dd>Passed · 15 / 15</dd></div>
+<div><dt>Acceptance</dt><dd>15 / 15 checks passed</dd></div>
 </dl>
 </div>
 </div>
@@ -250,27 +250,27 @@ ul.plain li+li{margin-top:4px}
 <section class="sec" aria-labelledby="cmp-h">
 <div class="sec-head">
 <p class="eyebrow">Comparison</p>
-<h2 id="cmp-h">Single agent or multi&#8209;agent?</h2>
-<p class="lede">Alongside this system I built a single-agent Claude Code plugin, run from the Claude CLI. Both got the same schematics, requirements and main model, and both outputs went through the same checks.</p>
+<h2 id="cmp-h">Single-agent and multi-agent comparison</h2>
+<p class="lede">I also developed a single-agent Claude Code plugin. Both approaches used the same schematics, requirements, primary model, and verification checks across two test cases.</p>
 </div>
 <div class="stats">
-<div class="stat"><span class="l">Boards passing all checks</span><span class="v">4 / 4</span><span class="c">Both approaches, both cases</span></div>
-<div class="stat"><span class="l">Single agent's token use</span><span class="v">~1/4</span><span class="c">Multi-agent used 3.5–4.6× the tokens and 1.8–2.8× the time</span></div>
-<div class="stat"><span class="l">Smaller boards, multi-agent</span><span class="v">11–21%</span><span class="c">It tried more board sizes before settling</span></div>
-<div class="stat"><span class="l">Issues caught by acceptance</span><span class="v">0</span><span class="c">All 4 acceptance runs passed first time</span></div>
+<div class="stat"><span class="l">Layouts passing defined checks</span><span class="v">4 / 4</span><span class="c">Both approaches, both test cases</span></div>
+<div class="stat"><span class="l">Multi-agent token usage</span><span class="v">3.5–4.6×</span><span class="c">Times as many tokens as single-agent; 1.8–2.8 times the runtime</span></div>
+<div class="stat"><span class="l">Board-area reduction</span><span class="v">11–21%</span><span class="c">Multi-agent relative to single-agent, across two cases</span></div>
+<div class="stat"><span class="l">Acceptance findings in these tests</span><span class="v">0</span><span class="c">All four runs passed on the first attempt</span></div>
 </div>
 <div class="g2">
 <div class="fit">
 <span class="h">Single-agent plugin</span>
-<span class="k">Fits better when</span>
-<p>The board is small, the requirements are clear, and a person reviews the result carefully. Just as correct here, at a fraction of the cost.</p>
-<p class="cost">Watch out: it skipped the required engineer review on case 05. The rule lived only in its instructions.<br>Est. US$1.57–1.75 per case at list price.</p>
+<span class="k">Observed trade-offs</span>
+<p>Passed the same checks with fewer tokens and shorter runtime in these tests.</p>
+<p class="cost">Engineer review was skipped in Case 05; the requirement existed only in instructions.<br>Estimated US$1.57–1.75 per case at list price.</p>
 </div>
 <div class="fit multi">
 <span class="h">Multi-agent system</span>
-<span class="k">Fits better when</span>
-<p>Review must be guaranteed and an audit trail matters, or the board should be as small as possible. Code refuses to deliver until the engineer approves.</p>
-<p class="cost">Most of the extra cost came from handoffs between the lead and placement agents.<br>Est. US$3.06–4.87 per case at list price.</p>
+<span class="k">Observed trade-offs</span>
+<p>Produced smaller boards and enforced engineer approval through code, with higher token usage and longer runtime.</p>
+<p class="cost">Most additional cost came from lead–placement handoffs.<br>Estimated US$3.06–4.87 per case at list price.</p>
 </div>
 </div>
 </section>
@@ -278,7 +278,7 @@ ul.plain li+li{margin-top:4px}
 <section style="border-top: 1px solid #E2E8F0; padding-top: 24px">
 <dl style="margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 20px; align-items: baseline">
 <dt style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #64748B; padding-top: 2px; white-space: nowrap">Built with</dt><dd style="margin: 0; font-size: 14px; color: #475569; line-height: 1.6">Python · Claude Agent SDK · MCP · KiCad CLI · FastAPI · SSE · Claude Code</dd>
-<dt style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #64748B; padding-top: 2px; white-space: nowrap">Status</dt><dd style="margin: 0; font-size: 14px; color: #475569; line-height: 1.6">Proof of concept, validated on small circuit cases. Not productized.</dd>
+<dt style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #64748B; padding-top: 2px; white-space: nowrap">Status</dt><dd style="margin: 0; font-size: 14px; color: #475569; line-height: 1.6">Initial PoC evaluated on two small-circuit cases to support cross-department discussion. Not a production deployment.</dd>
 </dl>
 </section>
 
