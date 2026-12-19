@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Workplace Bullying Complaint Management System · Cynthia Pan</title>
+<title>Workplace Bullying Complaint System · Cynthia Pan</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F766E'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
@@ -127,14 +127,14 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 <span class="tag">LITEON · with the HR department · 2026</span>
 </div>
 <h1 style="font-size:48px;line-height:1.08;font-weight:700;letter-spacing:-0.03em">Workplace Bullying Complaint Management System</h1>
-<p style="font-size:19px;line-height:1.6;color:#334155">I contributed to a Flask and SQL Server complaint management system, working with HR and Legal on statutory workflows and with IT on deployment and security requirements. Rules govern case progression; the LLM drafts notices for HR review.</p>
+<p style="font-size:19px;line-height:1.6;color:#334155">HR handled each complaint by following the regulations by hand: tracking deadlines, filling in legal documents and writing notices. I worked with HR to turn that process into a system.</p>
 </div>
 
 <div class="g4">
-<div class="num"><p class="v">5</p><p class="l">case closure workflows</p></div>
-<div class="num"><p class="v">13</p><p class="l">statutory templates with prefilled party details</p></div>
-<div class="num"><p class="v">15</p><p class="l">statutory deadlines tracked</p></div>
-<div class="num"><p class="v">14</p><p class="l">notification email types</p></div>
+<div class="num"><p class="v">5</p><p class="l">closure paths</p></div>
+<div class="num"><p class="v">13</p><p class="l">legal documents, auto-filled</p></div>
+<div class="num"><p class="v">15</p><p class="l">deadlines tracked daily</p></div>
+<div class="num"><p class="v">14</p><p class="l">notice types sent automatically</p></div>
 </div>
 
 <!-- Walkthrough -->
@@ -142,7 +142,7 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 <div class="sec-head">
 <p class="eyebrow">Walkthrough</p>
 <h2 id="demo-h">One case, from complaint to closure</h2>
-<p class="lede">Six recordings, about 6.5 minutes total: submission, intake, deadlines, investigation, decision, and closure. The LLM drafts the decision letter for HR review before sending.</p>
+<p class="lede">Six short recordings, about six and a half minutes in all. The complainant files and tracks the case; HR accepts, investigates and records the decision; the LLM drafts the decision letter for HR to check.</p>
 </div>
 <div class="steps" id="steps" role="group" aria-label="Choose a chapter"></div>
 <div class="player">
@@ -165,11 +165,11 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 <section class="sec" aria-labelledby="due-h">
 <div class="sec-head">
 <p class="eyebrow">Deadlines</p>
-<h2 id="due-h">Rule-based deadlines, monitored daily</h2>
+<h2 id="due-h">Every deadline counted, checked every day</h2>
 </div>
 <div class="split">
 <div class="txt">
-<p class="lede">Predefined statutory rules calculate due dates. Open cases are checked daily, with reminders sent to the assigned investigator or, if unassigned, the intake contact.</p>
+<p class="lede">The system works out each stage's due date from the law. Every day it checks all open cases, and when a stage needs attention it emails the assigned investigator, or the intake contact if no one is assigned yet.</p>
 <div class="chips" aria-label="Deadline flags">
 <span class="chip" style="background:#ECFDF5;color:#047857">On track</span>
 <span class="chip" style="background:#FEF9C3;color:#854D0E">Attention</span>
@@ -183,11 +183,11 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 <div><dt>Complete the investigation report</dt><dd>2 months</dd></div>
 <div><dt>Investigate an appeal and decide</dt><dd>60 days</dd></div>
 </dl>
-<p class="caption">Five of 15 tracked deadlines; applicable deadlines depend on the case workflow.</p>
+<p class="caption">5 of the 15 deadlines. Which ones apply depends on the path a case takes.</p>
 </div>
 <div class="mail">
 <div class="mailcard">
-<div class="bar"><b>Daily reminder email</b><span>Fictional example · original Chinese email format</span></div>
+<div class="bar"><b>Daily reminder email</b><span>invented case · in Chinese, as sent</span></div>
 <div id="mailbody" class="mailbody" lang="zh-Hant" aria-label="Sample overdue reminder email"></div>
 </div>
 </div>
@@ -198,11 +198,11 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 <section class="sec" aria-labelledby="arch-h">
 <div class="sec-head">
 <p class="eyebrow">Architecture</p>
-<h2 id="arch-h">External access, intranet-based data storage</h2>
-<p class="lede">Production-line staff need to file complaints without company email or intranet access. Sensitive case data and evidence are stored on the intranet.</p>
+<h2 id="arch-h">Open to the outside, data kept inside</h2>
+<p class="lede">The hard part was not case volume but access. Production-line staff have no company email and must be able to file from outside the network, while complaints and evidence are highly sensitive personal data.</p>
 </div>
 
-<div class="arch" role="img" aria-label="Architecture: employees and former employees submit complaints through complaint portals. HR works on the intranet. Two Flask deployments share core modules for workflows, documents, notices, and access control. Case data and evidence are stored on the intranet.">
+<div class="arch" role="img" aria-label="Architecture: employees file from the employee app or an intranet PC, former employees through a public web form, and HR works only on the intranet. The same Flask codebase is deployed twice: an internet-facing complaint portal that stores nothing, and an intranet deployment with the complaint portal, HR back office and a background worker. Both use shared core modules, which connect to SQL Server, file storage, company SSO, the HR data API, the mail relay and the company LLM gateway.">
 <div class="arch-row">
 <div class="node soft"><b>Employees</b><span>Employee app or intranet PC</span></div>
 <div class="node soft"><b>Former employees</b><span>Public web form</span></div>
@@ -213,18 +213,18 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 <div class="zone out">
 <span class="badge">1</span>
 <p class="zl">Internet-facing</p>
-<div class="node app"><span class="badge">2</span><b>Complaint portal</b><span>Submit complaints, upload evidence, track progress.</span></div>
+<div class="node app"><span class="badge">2</span><b>Complaint portal</b><span>File, upload evidence, check progress. Stores nothing.</span></div>
 </div>
 <div class="zone">
 <p class="zl">Company intranet · same codebase</p>
 <div class="arch-row">
-<div class="node app"><b>Complaint portal</b><span>Shared complaint-portal module</span></div>
+<div class="node app"><b>Complaint portal</b><span>Same module as outside</span></div>
 <div class="node app"><b>HR back office</b><span>Intake, assignment, forms, notices</span></div>
 <div class="node app"><span class="badge">4</span><b>Background worker</b><span>Mail queue, daily deadline check</span></div>
 </div>
 </div>
 </div>
-<div class="link">shared statutory workflow rules</div>
+<div class="link">both run on one set of rules</div>
 <div class="gate">
 <span class="badge">3</span>
 <b>Shared core · Python / Flask</b>
@@ -234,23 +234,23 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 <div class="arch-row">
 <div class="node"><b>SQL Server · file storage</b><span>Cases, evidence and PDFs, intranet only</span></div>
 <div class="node"><b>SSO · HR data API</b><span>No separate accounts or passwords</span></div>
-<div class="node"><b>Mail relay</b><span>Notifications sent via intranet</span></div>
+<div class="node"><b>Mail relay</b><span>All notices sent from inside</span></div>
 <div class="node"><b>LLM gateway</b><span>Company-approved LLM service</span></div>
 </div>
 </div>
 
 <div class="g2">
-<div class="num-card"><span class="n">1</span><span class="t">One codebase, two deployments</span><span class="d">The internet-facing deployment loads only the complaint portal; the HR back office is available only on the intranet.</span></div>
-<div class="num-card"><span class="n">2</span><span class="t">Intranet-based case storage</span><span class="d">Case data and evidence are stored on the intranet. Emails are queued for delivery from the intranet.</span></div>
-<div class="num-card"><span class="n">3</span><span class="t">Party details populated in statutory templates</span><span class="d">The system fills corresponding fields in 13 statutory templates with parties’ information. HR can edit, save, and export the documents.</span></div>
-<div class="num-card"><span class="n">4</span><span class="t">Separate background process</span><span class="d">Email delivery and daily checks run independently of web restarts. A database lease limits execution to one machine at a time.</span></div>
+<div class="num-card"><span class="n">1</span><span class="t">One codebase, deployed by role</span><span class="d">The internet-facing server loads only the complaint portal; the HR back office never exists there. What passes QA is what runs in production.</span></div>
+<div class="num-card"><span class="n">2</span><span class="t">Nothing stored outside</span><span class="d">Evidence is forwarded to the intranet as it arrives, and emails are queued for the inside to send. A breached outer server holds no case data.</span></div>
+<div class="num-card"><span class="n">3</span><span class="t">Fill the official PDFs in place</span><span class="d">Case data is filled into the official document editor automatically. HR can then edit it freely: add, delete, save and export.</span></div>
+<div class="num-card"><span class="n">4</span><span class="t">Background jobs in their own process</span><span class="d">Mail sending and the daily deadline check keep running through web restarts. A database lease lets only one machine run them, so no email goes out twice.</span></div>
 </div>
 </section>
 
 <section style="border-top:1px solid #E2E8F0;padding-top:24px">
 <dl style="margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;align-items:baseline">
 <dt style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#64748B;padding-top:2px;white-space:nowrap">Built with</dt><dd style="margin:0;font-size:14px;color:#475569;line-height:1.6">Python · Flask · SQL Server · Jinja2 · PyMuPDF4LLM · APScheduler · OIDC SSO · LLM</dd>
-<dt style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#64748B;padding-top:2px;white-space:nowrap">My contribution</dt><dd style="margin:0;font-size:14px;color:#475569;line-height:1.6">Used Claude Code for requirements clarification, specifications, and code review, with pytest-based tests and test-driven development for selected features.</dd>
+<dt style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#64748B;padding-top:2px;white-space:nowrap">How I built it</dt><dd style="margin:0;font-size:14px;color:#475569;line-height:1.6">Requirements with HR through /grill-with-docs, specs with /to-spec, then vertical slices with /tdd and /code-review.</dd>
 </dl>
 </section>
 
@@ -259,36 +259,36 @@ h2{font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 <script>
 (function(){
   var chapters=[
-    {short:'Complaint',sec:77,title:'Online complaint submission and tracking',
-     gain:'Online forms and progress tracking reduce reliance on paper forms and manual follow-ups.',
-     points:['Select self-filing and enter details about yourself, the respondent, and the incident.',
-             'Describe evidence across six categories, upload screenshots, and add witnesses where applicable.',
-             'After submission, "My cases" displays a seven-stage progress bar and explains the current stage.']},
-    {short:'Intake',sec:61,title:'HR intake and investigator assignment',
-     gain:'Centralized intake, assignment, and deadline tracking reduce repeated data entry.',
-     points:['The intake contact receives an email to review the new complaint.',
-             'Accepted cases are assigned to an investigator. If not accepted, the reason is recorded in the document editor.',
-             'Both parties are notified whether the complaint has been accepted.']},
+    {short:'Complaint',sec:77,title:'The complainant files online and tracks progress',
+     gain:'No paper forms to fill in with HR, and no need to keep asking for updates.',
+     points:['Choose to file for yourself, then fill in sections on yourself, the respondent and what happened.',
+             'Evidence falls into six categories: describe it, upload screenshots, and add witnesses if there are any.',
+             'After submitting, "My cases" shows a seven-stage progress bar and what the current stage means.']},
+    {short:'Intake',sec:61,title:'HR reviews, accepts and assigns',
+     gain:'Every new case has an owner and deadlines from day one, and nothing is typed twice.',
+     points:['When a new case comes in, the system emails the intake contact to review whether to accept it.',
+             'If accepted, the intake contact assigns an investigator. If not, the reason is written in the document editor.',
+             'Both parties receive a notice that the case was accepted or not accepted.']},
     {short:'Deadlines',sec:25,title:'Deadline flags and overdue reminders',
-     gain:'Automated reminders reduce reliance on manual deadline tracking.',
-     points:['Cases carry an On track, Attention, Urgent, or Overdue flag.',
-             'Filter cases by stage, investigator, and deadline status.',
-             'The system sends daily reminders to the investigator; a sample appears below.']},
+     gain:'Deadlines don’t depend on anyone’s memory. Overdue cases stand out at a glance.',
+     points:['Every case is flagged on track, attention, urgent or overdue.',
+             'The case overview has filters for stage, investigator and deadline flag, so HR can pick the cases in the status they want to check.',
+             'The system also emails the investigator every day. A sample is shown further down this page.']},
     {short:'Investigation',sec:98,title:'Investigation and review',
-     gain:'Investigation records include documents and timestamps.',
+     gain:'Each investigation step leaves a document and a timestamp.',
      points:['Investigators see only the cases assigned to them.',
              'When mediation fails and an investigation panel is formed, the system notifies the external law firm.',
-             'Record interview times and locations, prefill the interview record, and file signed copies and the investigation report with the case.']},
-    {short:'Decision letter',sec:74,title:'LLM-assisted decision letter, reviewed by HR',
-     gain:'The LLM extracts the review outcome and drafts text; HR reviews and edits the letter before sending.',
-     points:['PyMuPDF4LLM converts signed minutes and the resolution document to text for drafting the letter’s three fields.',
-             'HR reviews and edits each field.',
-             'HR previews and sends notices to both parties. The system records notification dates and starts the 30-day appeal window.']},
-    {short:'Closure',sec:62,title:'Rule-based closure after required steps',
-     gain:'The system closes the case once required responses, notices, and government filing are complete and no appeal is pending.',
-     points:['The complainant reviews the outcome and appeal deadline, then chooses to accept without appeal.',
-             'The respondent signs in separately, views the relevant case details, and submits a response.',
-             'Both parties are notified when the case closes automatically.']}
+             'Interview times and places are recorded and the interview record is pre-filled. Signed copies and the investigation report are uploaded and filed with the case.']},
+    {short:'Decision letter',sec:74,title:'The LLM drafts the decision letter; HR checks it before sending',
+     gain:'The model takes over the reading and drafting. HR stays responsible for what is sent.',
+     points:['PyMuPDF4LLM converts the signed minutes and resolution to text, and the LLM drafts the letter’s three text fields from it.',
+             'HR checks each field and can edit it directly.',
+             'HR previews the emails to both parties and sends them. The system records when they were notified and starts the 30-day appeal window.']},
+    {short:'Closure',sec:62,title:'Both parties respond, and the case closes itself',
+     gain:'Each party decides separately. When everything required is done, the system closes the case.',
+     points:['The complainant sees the outcome and the appeal deadline, and chooses to accept without appeal.',
+             'The respondent signs in with their own account, sees a shorter view, and responds separately.',
+             'With no appeals, and the written notice and government filing both done, the case closes automatically and both parties are notified.']}
   ];
   var video=document.getElementById('video'), stepsEl=document.getElementById('steps'),
       info=document.getElementById('info'), next=document.getElementById('next');
